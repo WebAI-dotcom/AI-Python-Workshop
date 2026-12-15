@@ -98,7 +98,7 @@
 آماده همکاری با **مدارس، مجتمع‌های آموزشی، آموزشگاه‌های برنامه‌نویسی و استارتاپ‌های حوزه آموزش (EdTech)** جهت طراحی سرفصل، برگزاری کارگاه‌های تخصصی نوجوانان و منتورینگ پروژه‌های دانش‌آموزی هستم.
 
 * 📧 **ایمیل:** `[mahdics313@gmail.com]`
-* 🌐 **گیت‌هاب:** `[https://github.com/WebAI-dotcom/AI-Python-Workshop/edit/main/README.md]`
+* 🌐 **گیت‌هاب:** `[https://github.com/WebAI-dotcom/AI-Python-Workshop/]`
 
 ---
 <p align="center">

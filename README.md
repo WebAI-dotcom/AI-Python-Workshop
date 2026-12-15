@@ -1,112 +1,111 @@
-# AI & Python Workshop
+````markdown
+<div dir="rtl">
 
-A hands-on introductory workshop that helps middle-school students (especially Grade 8 learners) build confidence with Python, computational thinking, and beginner-friendly artificial intelligence.
+#  کارگاه مبانی هوش مصنوعی و پایتون مقدماتی
+### تبدیل دانش‌آموزان از «مصرف‌کننده تکنولوژی» به «خالقان هوشمند فناوری»
 
-> **Audience:** Students with little or no prior programming experience  
-> **Format:** 9 guided sessions + assessments + 4 mini-projects  
-> **Language:** Persian-first learning materials; Python code and selected technical terms use English
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![AI Education]([suspicious link removed])
+![Audience]([suspicious link removed])
+![Status](https://img.shields.io/badge/وضعیت_دوره-۹_جلسه_برگزار_شده-blueviolet?style=for-the-badge)
 
-## Learning goals
+---
 
-By the end of the workshop, students should be able to:
+## درباره مدرس و رویکرد آموزشی
 
-- Explain basic programming concepts and write small Python programs.
-- Use variables, conditions, loops, functions, and collections to solve simple problems.
-- Work with beginner-friendly libraries and understand what data and AI models do.
-- Build, test, and present a small interactive project.
-- Practice responsible, safe, and thoughtful use of AI.
+**[نام و نام خانوادگی شما]**  
+🎓 **کارشناسی ارشد هوش مصنوعی** — دانشگاه شاهد تهران  
+💻 **کارشناسی علوم کامپیوتر** — دانشگاه گیلان  
 
-## Repository map
+این مخزن (Repository) مجموعه‌ای جامع از **جزوه‌ها، اسلایدهای تعاملی، برگه‌های کار، آزمون‌های ارزیابی و مینی‌پروژه‌های عملی** است که در راستای آموزش اصولی و پروژه‌محور **برنامه‌نویسی پایتون و مبانی هوش مصنوعی** به دانش‌آموزان دوره متوسطه اول (پایه هشتم) طراحی و اجرا شده است.
+
+> **فلسفه تدریس من:** آموزش فناوری به نوجوانان نباید خشک و صرفاً تئوری باشد. در این دوره، **کدنویسی پایتون** و **مفاهیم هوش مصنوعی** به صورت موازی، بازی‌محور (Gamified) و با مثال‌های ملموس از دنیای واقعی (بازی‌سازی، شبکه‌های اجتماعی، بینایی ماشین و چت‌بات‌ها) تدریس می‌شوند تا دانش‌آموز منطق الگوریتمی و تفکر نقادانه را هم‌زمان بیاموزد.
+
+---
+
+## 🎯 چرا این ساختار آموزشی برای مدارس و آموزشگاه‌ها اثربخش است؟
+
+* **⏱ ساختار استاندارد و مهندسی‌شده در هر جلسه (۷۵ دقیقه):**
+  * **۱۰ دقیقه اول:** آماده‌سازی، قلاب انگیزشی و مرور سریع جلسه قبل
+  * **۲۵ دقیقه بلوک طلایی تدریس:** آموزش موازی پایتون (۱۰ دقیقه) + هوش مصنوعی (۱۰ دقیقه) + پیوند دو دنیا (۵ دقیقه)
+  * **۲۰ دقیقه پایانی:** چالش عملی، کدنویسی تعاملی و مسابقه گروهی **«شکارچی باگ»**
+* **📝 جزوه تعاملی و ارزیابی هدفمند:** طراحی برگه‌های کار جاهای خالی برای درگیر کردن ذهن دانش‌آموز حین تدریس و جلوگیری از حواس‌پرتی.
+* **🌍 بومی‌سازی و دسترسی بدون محدودیت:** استفاده از جایگزین‌های در دسترس و پروژه‌های قابل اجرا روی سیستم‌های استاندارد مدارس بدون وابستگی به ابزارهای فیلترشده.
+* **🛡️ اخلاق و سواد دیجیتال:** آموزش مسئولیت‌پذیری در برابر فناوری‌هایی مانند دیپ‌فیک، سوگیری داده‌ها (Bias) و خطای توهم (Hallucination) چت‌بات‌ها.
+
+---
+
+## 📂 ساختار مخزن (Repository Structure)
 
 ```text
-AI-Python-Workshop/
-├── README.md
-├── requirements.txt
-├── LICENSE
-├── sessions/
-│   ├── session-01/
-│   ├── session-02/
-│   ├── session-03/
-│   ├── session-04/
-│   ├── session-05/
-│   ├── session-06/
-│   ├── session-07/
-│   ├── session-08/
-│   └── session-09/
-├── exams/
-│   ├── quizzes/
-│   ├── assignments/
-│   └── final-project/
-├── mini-projects/
-│   ├── 01-smart-recycling/
-│   ├── 02-space-adventure/
-│   ├── 03-fun-predictor/
-│   └── 04-interactive-learning/
-├── assets/
-└── docs/
+کارگاه-هوش-مصنوعی-و-پایتون-مقدماتی/
+│
+├── 📁 sessions/                         # محتوای ۹ جلسه برگزار شده (اسلاید، جزوه و برگه کار)
+│   ├── 📁 session-01-intro-variables/   # جلسه ۱: متغیرها، انواع داده و کشف الگو در AI
+│   ├── 📁 session-02-for-flowchart/     # جلسه ۲: الگوریتم، فلوچارت، حلقه for و شاخه‌های AI
+│   ├── 📁 session-03-if-else-ml/        # جلسه ۳: شرط if/else و یادگیری ماشین در برابر کدنویسی سنتی
+│   ├── 📁 session-04-elif-dataset/      # جلسه ۴: شرط‌های چندگانه elif و مفهوم دیتاست (Dataset)
+│   ├── 📁 session-05-logic-bias/        # جلسه ۵: عملگرهای منطقی (and/or) و سوگیری (Bias)
+│   ├── 📁 session-06-while-llm/         # جلسه ۶: حلقه while، چت‌بات‌ها و توهم (Hallucination)
+│   ├── 📁 session-07-while-true-prompt/ # جلسه ۷: حلقه تعاملی while True و مهندسی پرامپت (بخش ۱)
+│   ├── 📁 session-08-lists-image-ai/    # جلسه ۸: لیست‌ها (List) و پرامپت‌نویسی تولید تصویر
+│   └── 📁 session-09-functions-cv/      # جلسه ۹: توابع (def) و بینایی ماشین (Computer Vision)
+│
+├── 📁 exams/                            # نمونه سوالات، آزمون‌های میان‌دوره و کلید پاسخنامه
+│
+├── 📁 mini-projects/                    # ۴ مینی‌پروژه ماژولار ویژه پایه هشتم (کد پایتون + Jupyter Notebook)
+│   ├── 📁 01-waste-sorting-cv/          # پروژه ۱: پردازش تصویر و تفکیک هوشمند زباله‌ها
+│   ├── 📁 02-2d-mini-game/              # پروژه ۲: مینی‌بازی دو بعدی جذاب با پایتون
+│   ├── 📁 03-student-prediction-ml/     # پروژه ۳: مدل پیش‌بینی هوشمند (متناسب با دنیای نوجوانان)
+│   └── 📁 04-interactive-edu-web/       # پروژه ۴: سایت تعاملی آموزش دروس ریاضی، علوم و اجتماعی
+│
+└── 📄 README.md                         # معرفی دوره و پورتفولیو مدرس
 ```
 
-## Workshop roadmap
+---
 
-| Session | Topic | Practical outcome |
-|---|---|---|
-| 01 | Getting started with Python | Run a first program |
-| 02 | Variables, data types, and input/output | Build a simple interactive script |
-| 03 | Conditions and logical thinking | Create a decision-based program |
-| 04 | Loops and repetition | Solve repetitive tasks |
-| 05 | Lists and basic data handling | Organize and process small datasets |
-| 06 | Functions and modular programming | Turn solutions into reusable blocks |
-| 07 | Introduction to AI and data | Understand examples of AI in daily life |
-| 08 | A beginner machine-learning activity | Train and test a simple model |
-| 09 | Project development and presentation | Demonstrate a completed mini-project |
+## 📚 سرفصل‌های تدریس‌شده (۹ جلسه اول)
 
-*The detailed lesson plans, notebooks, exercises, and assessment materials will be added to the corresponding folders as they are developed.*
+| جلسه | بخش برنامه‌نویسی پایتون 🐍 | بخش هوش مصنوعی 🤖 | چالش و خروجی عملی 🎯 |
+| :--- | :--- | :--- | :--- |
+| **جلسه ۱** | `print()`، متغیرها، انواع داده (`int`, `str`)، `input()` و تبدیل نوع | تعریف علمی AI (کشف الگوها) و کاربردهای روزمره | چالش «انسان یا ماشین؟» و رفع خطای ترکیب متن و عدد |
+| **جلسه ۲** | الگوریتم، جدول ۴ شکل فلوچارت و مرور حلقه `for` | بینایی ماشین، سیستم‌های توصیه‌گر و هوش مصنوعی بازی‌ها | بازی «ربات حرف‌گوش‌کن» و رسم فلوچارت گروهی |
+| **جلسه ۳** | تصمیم‌گیری با `if / else`، عملگرهای مقایسه‌ای و ۳ قانون طلایی | بن‌بست `if/else`؛ برنامه‌نویسی سنتی در برابر یادگیری ماشین | مسابقه «شکارچی باگ» و اتصال خروجی AI به شرط پایتون |
+| **جلسه ۴** | شرط‌های چندگانه با `elif` برای ساخت منو و دسته‌بندی | مفهوم حیاتی **مجموعه داده (Dataset)** و اهمیت کیفیت داده | تحلیل خروجی کدهای `elif` و آشنایی با Teachable Machine |
+| **جلسه ۵** | عملگرهای منطقی ترکیبی (`and` و `or`) | خطای **سوگیری (Bias)** و قانون طلایی `GIGO` | تحلیل سناریوهای واقعی سوگیری در سیستم‌های هوشمند |
+| **جلسه ۶** | حلقه تکرار شرطی `while` و خروج با `break` | نحوه کار مدل‌های زبانی (LLMs) و پدیده **توهم (Hallucination)** | شکار باگ در حلقه‌ها و تشخیص خطاهای ساختگی چت‌بات‌ها |
+| **جلسه ۷** | حلقه تعاملی `while True` و ساخت پوسته چت‌بات ساده | **مهندسی پرامپت (بخش ۱):** فرمول ۴ بخشی (نقش، وظیفه، قالب، مثال) | مسابقه «پرامپت‌نویس برتر» برای یادگیری دروس مدرسه |
+| **جلسه ۸** | **لیست‌ها (`List`)** و قانون شماره‌گذاری از اندیس صفر | **مهندسی پرامپت (بخش ۲):** پرامپت‌نویسی برای تولید تصویر | بازی «تبدیل ایده به تصویر» با کنترل سبک هنری و نورپردازی |
+| **جلسه ۹** | تعریف و فراخوانی **توابع (`def`)** برای تمیز کردن کدها | **بینایی ماشین (Computer Vision)** و کنترل بازی‌ها با وب‌کم | مسابقه عیب‌یابی کدهای لیست‌ها و توابع |
 
-## Mini-projects
+---
 
-1. **Smart Recycling** — an introductory image-classification project about sorting recyclable materials.
-2. **Space Adventure** — a beginner-friendly 2D game with movement, challenges, and scoring.
-3. **Fun Predictor** — a small prediction activity that introduces data, features, and model evaluation.
-4. **Interactive Learning** — an educational website with interactive activities for mathematics, science, or social studies.
+## 🛠️ مینی‌پروژه‌های عملی سطح پایه هشتم (`mini-projects/`)
 
-Each project is intended to include a student-friendly explanation, setup instructions, modular source code, and extension challenges.
+تمامی پروژه‌ها با هدف **یادگیری ماژولار، کدنویسی تمیز و دارای کامنت‌های آموزشی فارسی** (به همراه نسخه **Jupyter Notebook** برای اجرا و آزمایش گام‌به‌گام در کلاس) طراحی شده‌اند:
 
-## Getting started
+1. **♻️ پروژه پردازش تصویر و تفکیک هوشمند زباله‌ها (`01-waste-sorting-cv`)**  
+   آشنایی عملی با بینایی ماشین و دسته‌بندی تصاویر زباله‌های بازیافتی (کاغذ، پلاستیک، فلز و پسماند تر) با ساختار ماژولار.
+2. **🎮 مینی‌بازی دو بعدی جذاب (`02-2d-mini-game`)**  
+   پیاده‌سازی یک بازی تعاملی دو بعدی برای تثبیت مفاهیم حلقه بازی (`while`)، لیست‌ها، توابع و منطق برخورد.
+3. **📊 پروژه پیش‌بینی هوشمند (`03-student-prediction-ml`)**  
+   یک مدل ساده و ملموس یادگیری ماشین برای پیش‌بینی (مانند پیش‌بینی امتیاز یا نتیجه بر اساس داده‌های ورودی) جهت درک عملی مفهوم Dataset.
+4. **🌐 سایت تعاملی آموزش دروس مدرسه (`04-interactive-edu-web`)**  
+   یک وب‌اپلیکیشن سبک و تعاملی برای یادگیری و تمرین مفاهیم **ریاضی، علوم و مطالعات اجتماعی** با رابط کاربری جذاب برای دانش‌آموزان.
 
-1. Install Python 3.10 or later.
-2. Clone this repository:
-   ```bash
-   git clone https://github.com/WebAI-dotcom/AI-Python-Workshop.git
-   cd AI-Python-Workshop
-   ```
-3. Create and activate a virtual environment:
-   ```bash
-   python -m venv .venv
-   ```
-4. Install dependencies when the project requirements are published:
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
 
-Some activities may use Jupyter Notebook. Install it with `pip install notebook` if it is not already included in the requirements.
+## 🤝 همکاری آموزشی و اطلاعات تماس
 
-## Teaching approach
+آماده همکاری با **مدارس، مجتمع‌های آموزشی، آموزشگاه‌های برنامه‌نویسی و استارتاپ‌های حوزه آموزش (EdTech)** جهت طراحی سرفصل، برگزاری کارگاه‌های تخصصی نوجوانان و منتورینگ پروژه‌های دانش‌آموزی هستم.
 
-- Explain each concept in simple language before introducing code.
-- Prefer short examples, visual demonstrations, and guided practice.
-- Include exercises with gradual increases in difficulty.
-- Use Persian comments in teaching code where they help learners.
-- Encourage students to explain their reasoning, test their work, and learn from mistakes.
-- Keep student privacy and responsible technology use central to every activity.
+* 📧 **ایمیل:** `[mahdics313@gmail.com]`
+* 🌐 **گیت‌هاب:** `[https://github.com/WebAI-dotcom/AI-Python-Workshop/edit/main/README.md]`
 
-## Assessments
+---
+<p align="center">
+  ساخته‌شده با ❤️ برای نسل آینده‌ساز برنامه‌نویسان و پژوهشگران هوش مصنوعی ایران
+</p>
 
-The `exams/` directory is organized for short quizzes, practical assignments, and a final project rubric. Assessment materials should focus on understanding and applying concepts rather than memorizing syntax.
-
-## Contributing
-
-Educational improvements are welcome. Please keep examples beginner-friendly, document any additional dependencies, and avoid including private student information or credentials.
-
-## License
-
-The license will be specified in the repository's `LICENSE` file.
+</div>
+````

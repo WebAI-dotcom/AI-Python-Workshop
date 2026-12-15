@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>آزمون میان‌دوره کارگاه برنامه‌نویسی پایتون و هوش مصنوعی — پایه هشتم</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fceae8;
+
+      /* Semantic */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e6f4ec;
+      --warning: #9a4d00;
+      --warning-container: #fef3e2;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Self-contained system Persian + monospace stacks, zero external requests) */
+      --font-headline: 'Vazirmatn', 'Vazir', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-body: 'Vazirmatn', 'Vazir', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-label: 'Vazirmatn', 'Vazir', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+
+      /* Shape (Handbook square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --warning-rule: 5px solid var(--warning);
+      --button-ground: 0 2px 0 var(--on-primary-container);
+      --button-ground-secondary: 0 2px 0 var(--on-surface-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Focus & Type scale (Focused Tool) */
+      --focus: var(--primary);
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Handbook Top Index Header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .index-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--primary);
+    }
+
+    .index-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .status-tag--warning {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .status-tag--error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Hero / Title Block */
+    .exam-hero {
+      padding: var(--space-md) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .exam-hero h1 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .exam-hero .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+    }
+
+    .exam-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .spec-panel {
+      border-inline-start: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .spec-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .spec-value {
+      display: block;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Main Workspace Layout: Content + Sticky-like Sidebar (non-overlapping grid) */
+    .exam-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Sidebar Navigator */
+    .nav-panel {
+      background-color: var(--surface-container-low);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-md);
+    }
+
+    .nav-panel h2 {
+      margin: 0 0 var(--space-sm);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      margin-bottom: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .q-map-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-map-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .q-map-btn.is-answered {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .q-map-btn.is-correct {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .q-map-btn.is-partial {
+      background-color: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .q-map-btn.is-wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .legend-list {
+      list-style: none;
+      margin: 0;
+      padding: var(--space-sm) 0 0;
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      flex-shrink: 0;
+    }
+
+    .legend-swatch--answered {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .legend-swatch--correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .legend-swatch--wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+
+    /* Student Info Form */
+    .student-box {
+      border-inline-start: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .student-box.has-error {
+      border-inline-start: var(--error-rule);
+      background-color: var(--error-container);
+    }
+
+    .student-box h2 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+
+    .student-box p.hint {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .student-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .field-error-msg {
+      color: var(--error);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: none;
+      margin-top: var(--space-xs);
+    }
+
+    .field-error-msg.is-visible {
+      display: block;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-inline-end: var(--space-xl);
+    }
+
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .text-input.is-ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-mono);
+    }
+
+    /* Focus treatment (Handbook yellow + black bar) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Section Header */
+    .exam-section {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-header {
+      border-top: 3px solid var(--on-surface);
+      padding-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .section-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Question Block */
+    .question-block {
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .question-block:last-child {
+      border-bottom: 0;
+    }
+
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .question-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1 1 320px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .question-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .points-badge {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Inline code & Code blocks (strictly LTR) */
+    .inline-code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      padding: 0 var(--space-xs);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .code-line {
+      display: flex;
+      gap: var(--space-md);
+      white-space: pre;
+    }
+
+    .line-num {
+      color: var(--on-surface-variant);
+      user-select: none;
+      min-width: 1.5ch;
+      text-align: right;
+    }
+
+    /* Flowchart visual strip */
+    .flowchart-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .fc-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+    }
+
+    .fc-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Radio & Checkbox Option Lists */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-card:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .option-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .option-card.is-correct-choice {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .option-card.is-wrong-choice {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .option-card input[type="radio"],
+    .option-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-text {
+      flex: 1;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Dual Blank Grid */
+    .dual-input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* Prompt Match Grid (Q15) */
+    .match-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-inline-start: 4px solid var(--tertiary);
+    }
+
+    .match-quote {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Prompt Builder (Q16) */
+    .prompt-builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .prompt-preview {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-inline-start: var(--inset-rule);
+    }
+
+    .prompt-preview-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .prompt-preview-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+      white-space: pre-wrap;
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .button--danger {
+      background-color: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--danger:hover {
+      background-color: var(--on-surface);
+    }
+
+    /* Inline Alerts & Confirmations (never alert()/confirm()) */
+    .inline-banner {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-inline-start: var(--inset-rule);
+    }
+
+    .inline-banner.is-visible {
+      display: block;
+    }
+
+    .inline-banner--error {
+      background-color: var(--error-container);
+      border-inline-start: var(--error-rule);
+    }
+
+    .inline-banner--warning {
+      background-color: var(--warning-container);
+      border-inline-start: var(--warning-rule);
+    }
+
+    .inline-banner--positive {
+      background-color: var(--positive-container);
+      border-inline-start: var(--positive-rule);
+    }
+
+    .inline-banner h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+
+    .inline-banner p {
+      margin: 0;
+    }
+
+    /* Per-Question Feedback Box (shown after grading) */
+    .q-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-inline-start: var(--inset-rule);
+    }
+
+    .q-feedback.is-visible {
+      display: block;
+    }
+
+    .q-feedback.is-correct {
+      background-color: var(--positive-container);
+      border-inline-start: var(--positive-rule);
+    }
+
+    .q-feedback.is-partial {
+      background-color: var(--warning-container);
+      border-inline-start: var(--warning-rule);
+    }
+
+    .q-feedback.is-wrong {
+      background-color: var(--error-container);
+      border-inline-start: var(--error-rule);
+    }
+
+    .q-feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+    }
+
+    .q-feedback p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    /* Results Summary Dashboard (Top of screen on submit) */
+    .results-panel {
+      display: none;
+      border-top: 6px solid var(--primary);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .score-box {
+      background-color: var(--background);
+      border-inline-start: var(--positive-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .score-box--warning {
+      border-inline-start: var(--warning-rule);
+    }
+
+    .score-box--error {
+      border-inline-start: var(--error-rule);
+    }
+
+    .score-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .score-number {
+      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    .score-verdict {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .topic-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: var(--label-size);
+    }
+
+    .topic-name {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .topic-bar {
+      height: 12px;
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+    }
+
+    .topic-bar-fill--good {
+      background-color: var(--positive);
+    }
+
+    .topic-bar-fill--mid {
+      background-color: var(--data-2);
+    }
+
+    .topic-bar-fill--low {
+      background-color: var(--error);
+    }
+
+    .topic-score {
+      font-weight: 800;
+      color: var(--on-surface);
+      min-width: 56px;
+      text-align: left;
+    }
+
+    /* Summary Table */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .summary-table th {
+      text-align: right;
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .summary-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .exam-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xl);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile & Responsive */
+    @media (max-width: 900px) {
+      .exam-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-panel {
+        order: -1;
+      }
+      .results-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+      }
+      .student-fields {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .match-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .topic-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .topic-bar {
+        display: none;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      .nav-panel, .btn-row, .no-print {
+        display: none !important;
+      }
+      .exam-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .question-block {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Top Index Rule & Meta Header -->
+    <header class="index-header">
+      <div class="index-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18"></rect>
+          <path d="M8 9l3 3-3 3"></path>
+          <path d="M13 15h4"></path>
+        </svg>
+        <span>کارگاه برنامه‌نویسی پایتون و هوش مصنوعی — دبیرستان هدایت</span>
+      </div>
+      <div class="index-meta">
+        <span>پایه هشتم (کلاس‌های ۸/۱ تا ۸/۴)</span>
+        <span class="status-tag" id="header-status-tag">در حال پاسخ‌گویی</span>
+        <span id="timer-display" aria-live="off">زمان: <bdi dir="ltr">00:00</bdi></span>
+      </div>
+    </header>
+
+    <!-- Hero Title & Exam Specs -->
+    <section class="exam-hero" aria-labelledby="exam-title">
+      <h1 id="exam-title">آزمون میان‌دوره کارگاه پایتون و هوش مصنوعی</h1>
+      <p class="lede">
+        ارزیابی جامع مباحث جلسات اول تا ششم (انواع داده، فلوچارت، شرط‌های <bdi dir="ltr">if / elif / else</bdi>، عملگرهای منطقی، حلقه‌های <bdi dir="ltr">for</bdi> و <bdi dir="ltr">while</bdi>، دیتاست، قانون GIGO، سوگیری و توهم) به همراه اصول مهندسی پرامپت.
+      </p>
+
+      <div class="exam-specs">
+        <div class="spec-panel">
+          <span class="spec-label">تعداد کل سوالات</span>
+          <span class="spec-value">۱۶ سوال استاندارد</span>
+        </div>
+        <div class="spec-panel">
+          <span class="spec-label">بارم کل آزمون</span>
+          <span class="spec-value">۲۰ نمره کامل</span>
+        </div>
+        <div class="spec-panel">
+          <span class="spec-label">شیوه اجرا</span>
+          <span class="spec-value">آفلاین و مستقل (بدون نیاز به اینترنت)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Dashboard (Hidden until submitted) -->
+    <section id="results-panel" class="results-panel" aria-labelledby="results-heading">
+      <div class="question-head">
+        <h2 id="results-heading" style="margin:0; font-size: var(--headline-size); font-weight: 800;">کارنامه و تحلیل عملکرد دانش‌آموز</h2>
+        <span class="status-tag" id="result-student-badge"></span>
+      </div>
+
+      <div class="results-top">
+        <div id="score-box" class="score-box">
+          <span class="score-label">نمره نهایی شما از ۲۰</span>
+          <div class="score-number" id="final-score-display">۰ / ۲۰</div>
+          <div class="score-verdict" id="final-verdict-display">—</div>
+          <p id="final-advice-display" style="margin: var(--space-xs) 0 0; font-size: var(--label-size); color: var(--on-surface-variant);"></p>
+        </div>
+
+        <div class="topic-breakdown" id="topic-breakdown-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <table class="summary-table" aria-label="خلاصه وضعیت بخش‌ها">
+        <thead>
+          <tr>
+            <th>سرفصل آموزشی</th>
+            <th>نمره کسب‌شده</th>
+            <th>وضعیت تسلط</th>
+          </tr>
+        </thead>
+        <tbody id="summary-table-body">
+          <!-- Populated dynamically -->
+        </tbody>
+      </table>
+
+      <div class="btn-row">
+        <button type="button" class="button" onclick="downloadTextReport()">
+          دانلود کارنامه متنی (.txt)
+        </button>
+        <button type="button" class="button button--secondary" onclick="printExamReport()">
+          چاپ کارنامه / ذخیره PDF
+        </button>
+        <button type="button" class="button button--secondary" onclick="resetExam(this)">
+          شروع مجدد آزمون
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="exam-workspace">
+      <main id="exam-main">
+
+        <!-- Student Identity Panel -->
+        <section id="student-box" class="student-box" aria-labelledby="student-box-title">
+          <h2 id="student-box-title">مشخصات دانش‌آموز</h2>
+          <p class="hint">لطفاً پیش از ثبت نهایی آزمون، نام کامل و شماره کلاس خود را با دقت وارد کنید.</p>
+
+          <div class="student-fields">
+            <div class="field-group">
+              <label class="field-label" for="student-name">نام و نام خانوادگی</label>
+              <input type="text" id="student-name" class="text-input" autocomplete="name" placeholder="مثال: پارسا رضایی" oninput="handleStudentInput()">
+              <span class="field-error-msg" id="err-student-name">لطفاً نام و نام خانوادگی خود را وارد کنید (حداقل ۳ حرف).</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="student-class">کلاس (پایه هشتم)</label>
+              <select id="student-class" class="select-input" onchange="handleStudentInput()">
+                <option value="">انتخاب کلاس...</option>
+                <option value="۸/۱">کلاس ۸/۱</option>
+                <option value="۸/۲">کلاس ۸/۲</option>
+                <option value="۸/۳">کلاس ۸/۳</option>
+                <option value="۸/۴">کلاس ۸/۴</option>
+              </select>
+              <span class="field-error-msg" id="err-student-class">لطفاً کلاس خود را انتخاب کنید.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: Python Basics & Flowcharts (Sessions 1-2) -->
+        <section class="exam-section" id="sec-1" aria-labelledby="sec-1-title">
+          <div class="section-header">
+            <h2 id="sec-1-title">بخش اول: مبانی پایتون، انواع داده و فلوچارت (جلسات ۱ و ۲)</h2>
+            <span class="section-meta">۴ سوال — ۴.۵ نمره</span>
+          </div>
+
+          <!-- Q1 -->
+          <article class="question-block" id="q-block-1">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱</span>
+                <h3 class="question-title">
+                  کد زیر را در نظر بگیرید. خروجی خط اول و خط دوم به ترتیب چه اعدادی خواهند بود؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱ نمره</span>
+                <span class="points-badge">تستی</span>
+              </div>
+            </div>
+
+            <div class="code-box" dir="ltr" aria-label="کد پایتون سوال ۱">
+              <div class="code-line"><span class="line-num">1</span><span>print(10 + 5)</span></div>
+              <div class="code-line"><span class="line-num">2</span><span>print("10" + "5")</span></div>
+            </div>
+
+            <div class="options-list" id="opts-q1" role="radiogroup" aria-label="گزینه‌های سوال ۱">
+              <label class="option-card">
+                <input type="radio" name="q1" value="a" onchange="handleRadioAnswer(1, 'a', this)">
+                <span class="option-text">خط اول <code class="inline-code" dir="ltr">15</code> و خط دوم <code class="inline-code" dir="ltr">15</code> (چون در هر دو حالت جمع ریاضی انجام می‌شود)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q1" value="b" onchange="handleRadioAnswer(1, 'b', this)">
+                <span class="option-text">خط اول <code class="inline-code" dir="ltr">15</code> و خط دوم <code class="inline-code" dir="ltr">105</code> (چون اعداد داخل کوتیشن رشته <code class="inline-code" dir="ltr">str</code> هستند و به هم می‌چسبند)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q1" value="c" onchange="handleRadioAnswer(1, 'c', this)">
+                <span class="option-text">خط اول <code class="inline-code" dir="ltr">105</code> و خط دوم <code class="inline-code" dir="ltr">15</code></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q1" value="d" onchange="handleRadioAnswer(1, 'd', this)">
+                <span class="option-text">برنامه خطا (<code class="inline-code" dir="ltr">Error</code>) می‌دهد چون متن‌ها علامت جمع نمی‌گیرند</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q1"></div>
+          </article>
+
+          <!-- Q2 -->
+          <article class="question-block" id="q-block-2">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۲</span>
+                <h3 class="question-title">
+                  جای خالی را کامل کنید: دستور <code class="inline-code" dir="ltr">input()</code> همیشه ورودی کاربر را با نوع داده متنی (<code class="inline-code" dir="ltr">str</code>) تحویل می‌دهد. اگر بخواهیم روی عددِ واردشده جمع و تفریق ریاضی انجام دهیم، باید دستور <code class="inline-code" dir="ltr">input()</code> را داخل کدام تابع تبدیل‌کننده قرار دهیم؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱ نمره</span>
+                <span class="points-badge">جای‌خالی</span>
+              </div>
+            </div>
+
+            <div class="field-group" style="max-width: 340px;">
+              <label class="field-label" for="input-q2">نام تابع تبدیل به عدد صحیح (به انگلیسی بنویسید)</label>
+              <span class="field-hint">مثال راهنما: مانند نوشتن <bdi dir="ltr">print()</bdi></span>
+              <input type="text" id="input-q2" class="text-input is-ltr" placeholder="...()" oninput="handleTextAnswer(2, this.value)">
+            </div>
+            <div class="q-feedback" id="fb-q2"></div>
+          </article>
+
+          <!-- Q3 -->
+          <article class="question-block" id="q-block-3">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۳</span>
+                <h3 class="question-title">
+                  به اشکال اصلی فلوچارت دقت کنید. برای «تصمیم‌گیری و دوراهی شرطی» (معادل <code class="inline-code" dir="ltr">if / else</code>) و برای «دریافت ورودی یا چاپ خروجی» (معادل <code class="inline-code" dir="ltr">input / print</code>) به ترتیب از کدام اشکال استفاده می‌شود؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱ نمره</span>
+                <span class="points-badge">تستی</span>
+              </div>
+            </div>
+
+            <!-- Inline Vector Flowchart Shapes Legend -->
+            <div class="flowchart-strip" aria-label="چهار شکل اصلی فلوچارت">
+              <div class="fc-item">
+                <svg width="84" height="44" viewBox="0 0 84 44" aria-hidden="true">
+                  <rect x="4" y="6" width="76" height="32" rx="16" fill="none" stroke="var(--primary)" stroke-width="2.5"></rect>
+                </svg>
+                <span class="fc-label">بیضی</span>
+              </div>
+              <div class="fc-item">
+                <svg width="84" height="44" viewBox="0 0 84 44" aria-hidden="true">
+                  <polygon points="18,6 80,6 66,38 4,38" fill="none" stroke="var(--primary)" stroke-width="2.5"></polygon>
+                </svg>
+                <span class="fc-label">متوازی‌الاضلاع</span>
+              </div>
+              <div class="fc-item">
+                <svg width="84" height="44" viewBox="0 0 84 44" aria-hidden="true">
+                  <rect x="8" y="6" width="68" height="32" fill="none" stroke="var(--primary)" stroke-width="2.5"></rect>
+                </svg>
+                <span class="fc-label">مستطیل</span>
+              </div>
+              <div class="fc-item">
+                <svg width="84" height="44" viewBox="0 0 84 44" aria-hidden="true">
+                  <polygon points="42,3 78,22 42,41 6,22" fill="none" stroke="var(--tertiary)" stroke-width="2.5"></polygon>
+                </svg>
+                <span class="fc-label">لوزی</span>
+              </div>
+            </div>
+
+            <div class="options-list" id="opts-q3" role="radiogroup" aria-label="گزینه‌های سوال ۳">
+              <label class="option-card">
+                <input type="radio" name="q3" value="a" onchange="handleRadioAnswer(3, 'a', this)">
+                <span class="option-text">تصمیم‌گیری: مستطیل — ورودی/خروجی: بیضی</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q3" value="b" onchange="handleRadioAnswer(3, 'b', this)">
+                <span class="option-text">تصمیم‌گیری: لوزی — ورودی/خروجی: متوازی‌الاضلاع</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q3" value="c" onchange="handleRadioAnswer(3, 'c', this)">
+                <span class="option-text">تصمیم‌گیری: متوازی‌الاضلاع — ورودی/خروجی: مستطیل</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q3" value="d" onchange="handleRadioAnswer(3, 'd', this)">
+                <span class="option-text">تصمیم‌گیری: بیضی — ورودی/خروجی: لوزی</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q3"></div>
+          </article>
+
+          <!-- Q4 -->
+          <article class="question-block" id="q-block-4">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۴</span>
+                <h3 class="question-title">
+                  تحلیل خروجی کد: فرض کنید کاربر عدد <code class="inline-code" dir="ltr">10</code> را وارد کند. برنامه زیر دقیقاً چه خروجی‌ای چاپ می‌کند؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۵ نمره</span>
+                <span class="points-badge">تحلیل خروجی</span>
+              </div>
+            </div>
+
+            <div class="code-box" dir="ltr" aria-label="کد پایتون سوال ۴">
+              <div class="code-line"><span class="line-num">1</span><span>x = int(input("Adad vared konid: "))</span></div>
+              <div class="code-line"><span class="line-num">2</span><span>for i in range(2):</span></div>
+              <div class="code-line"><span class="line-num">3</span><span>    print(x + 5)</span></div>
+            </div>
+
+            <div class="options-list" id="opts-q4" role="radiogroup" aria-label="گزینه‌های سوال ۴">
+              <label class="option-card">
+                <input type="radio" name="q4" value="a" onchange="handleRadioAnswer(4, 'a', this)">
+                <span class="option-text">فقط یک بار عدد <code class="inline-code" dir="ltr">15</code> چاپ می‌شود</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q4" value="b" onchange="handleRadioAnswer(4, 'b', this)">
+                <span class="option-text">دو بار عدد <code class="inline-code" dir="ltr">15</code> در دو خط چاپ می‌شود (<code class="inline-code" dir="ltr">15</code> و سپس <code class="inline-code" dir="ltr">15</code>)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q4" value="c" onchange="handleRadioAnswer(4, 'c', this)">
+                <span class="option-text">خط اول <code class="inline-code" dir="ltr">15</code> و خط دوم <code class="inline-code" dir="ltr">20</code> چاپ می‌شود</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q4" value="d" onchange="handleRadioAnswer(4, 'd', this)">
+                <span class="option-text">عبارت <code class="inline-code" dir="ltr">105</code> دو بار چاپ می‌شود</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q4"></div>
+          </article>
+        </section>
+
+        <!-- SECTION 2: Conditionals & Logic (Sessions 3-5) -->
+        <section class="exam-section" id="sec-2" aria-labelledby="sec-2-title">
+          <div class="section-header">
+            <h2 id="sec-2-title">بخش دوم: تصمیم‌گیری، قوانین سه‌گانه شرط و عملگرهای منطقی (جلسات ۳ تا ۵)</h2>
+            <span class="section-meta">۴ سوال — ۵.۵ نمره</span>
+          </div>
+
+          <!-- Q5 -->
+          <article class="question-block" id="q-block-5">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۵</span>
+                <h3 class="question-title">
+                  بر اساس قوانین سه‌گانه شرط در پایتون: علامت <code class="inline-code" dir="ltr">=</code> برای ریختن مقدار داخل یک متغیر است، اما برای بررسی «برابری دو مقدار» جلوی دستور <code class="inline-code" dir="ltr">if</code> حتماً باید از کدام علامت استفاده کنیم؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱ نمره</span>
+                <span class="points-badge">جای‌خالی</span>
+              </div>
+            </div>
+
+            <div class="field-group" style="max-width: 260px;">
+              <label class="field-label" for="input-q5">عملگر مقایسه برابری در پایتون</label>
+              <input type="text" id="input-q5" class="text-input is-ltr" placeholder="مثال: !=" oninput="handleTextAnswer(5, this.value)">
+            </div>
+            <div class="q-feedback" id="fb-q5"></div>
+          </article>
+
+          <!-- Q6 -->
+          <article class="question-block" id="q-block-6">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۶</span>
+                <h3 class="question-title">
+                  تحلیل خروجی کد <code class="inline-code" dir="ltr">if / elif / else</code>: اگر کاربر نمره <code class="inline-code" dir="ltr">65</code> را وارد کند، برنامه دقیقاً چه متنی را چاپ می‌کند؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۵ نمره</span>
+                <span class="points-badge">تحلیل خروجی</span>
+              </div>
+            </div>
+
+            <div class="code-box" dir="ltr" aria-label="کد پایتون سوال ۶">
+              <div class="code-line"><span class="line-num">1</span><span>score = int(input("Nomre ra vared konid: "))</span></div>
+              <div class="code-line"><span class="line-num">2</span><span>if score &gt;= 80:</span></div>
+              <div class="code-line"><span class="line-num">3</span><span>    print("Awli")</span></div>
+              <div class="code-line"><span class="line-num">4</span><span>elif score &gt;= 50:</span></div>
+              <div class="code-line"><span class="line-num">5</span><span>    print("Ghabool")</span></div>
+              <div class="code-line"><span class="line-num">6</span><span>else:</span></div>
+              <div class="code-line"><span class="line-num">7</span><span>    print("Mashroot")</span></div>
+            </div>
+
+            <div class="field-group" style="max-width: 340px;">
+              <label class="field-label" for="input-q6">خروجی دقیق چاپ‌شده روی صفحه (بدون کوتیشن بنویسید)</label>
+              <input type="text" id="input-q6" class="text-input is-ltr" placeholder="خروجی کد..." oninput="handleTextAnswer(6, this.value)">
+            </div>
+            <div class="q-feedback" id="fb-q6"></div>
+          </article>
+
+          <!-- Q7 -->
+          <article class="question-block" id="q-block-7">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۷</span>
+                <h3 class="question-title">
+                  چالش «شکارچی باگ» (خطایابی کد): برنامه زیر دارای <strong>۲ خطای نحوی (Syntax Error)</strong> است که جلوی اجرای آن را می‌گیرد. کدام گزینه هر دو خطا و روش اصلاح درست آن‌ها را بیان می‌کند؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۵ نمره</span>
+                <span class="points-badge">خطایابی کد</span>
+              </div>
+            </div>
+
+            <div class="code-box" dir="ltr" aria-label="کد دارای باگ سوال ۷">
+              <div class="code-line"><span class="line-num">1</span><span>dama = int(input("Dama: "))</span></div>
+              <div class="code-line"><span class="line-num">2</span><span>if dama &gt;= 30</span></div>
+              <div class="code-line"><span class="line-num">3</span><span>    print("Garm")</span></div>
+              <div class="code-line"><span class="line-num">4</span><span>else dama &lt; 30:</span></div>
+              <div class="code-line"><span class="line-num">5</span><span>    print("Khoob")</span></div>
+            </div>
+
+            <div class="options-list" id="opts-q7" role="radiogroup" aria-label="گزینه‌های سوال ۷">
+              <label class="option-card">
+                <input type="radio" name="q7" value="a" onchange="handleRadioAnswer(7, 'a', this)">
+                <span class="option-text">در خط ۱ باید <code class="inline-code" dir="ltr">int()</code> حذف شود و در خط ۳ تورفتگی (<code class="inline-code" dir="ltr">Tab</code>) اضافه شود</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q7" value="b" onchange="handleRadioAnswer(7, 'b', this)">
+                <span class="option-text">در انتهای خط ۲ علامت دو نقطه (<code class="inline-code" dir="ltr">:</code>) فراموش شده است؛ همچنین در خط ۴ جلوی <code class="inline-code" dir="ltr">else</code> نباید شرط نوشت و باید فقط <code class="inline-code" dir="ltr">else:</code> باشد</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q7" value="c" onchange="handleRadioAnswer(7, 'c', this)">
+                <span class="option-text">در خط ۲ باید به جای <code class="inline-code" dir="ltr">&gt;=</code> از <code class="inline-code" dir="ltr">==</code> استفاده شود و خط ۵ نباید تورفتگی داشته باشد</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q7" value="d" onchange="handleRadioAnswer(7, 'd', this)">
+                <span class="option-text">در خط ۴ باید به جای <code class="inline-code" dir="ltr">else</code> از <code class="inline-code" dir="ltr">if</code> استفاده شود و خط ۱ دو نقطه می‌خواهد</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q7"></div>
+          </article>
+
+          <!-- Q8 -->
+          <article class="question-block" id="q-block-8">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۸</span>
+                <h3 class="question-title">
+                  تحلیل عملگرهای منطقی <code class="inline-code" dir="ltr">and</code> و <code class="inline-code" dir="ltr">or</code>: با توجه به مقادیر داده‌شده در کد زیر، خروجی نهایی چیست؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۵ نمره</span>
+                <span class="points-badge">تحلیل خروجی</span>
+              </div>
+            </div>
+
+            <div class="code-box" dir="ltr" aria-label="کد پایتون سوال ۸">
+              <div class="code-line"><span class="line-num">1</span><span>sen = 14</span></div>
+              <div class="code-line"><span class="line-num">2</span><span>paye = 7</span></div>
+              <div class="code-line"><span class="line-num">3</span><span>if sen &gt;= 14 and paye == 8:</span></div>
+              <div class="code-line"><span class="line-num">4</span><span>    print("Sabte nam kamel")</span></div>
+              <div class="code-line"><span class="line-num">5</span><span>elif sen &gt;= 14 or paye == 8:</span></div>
+              <div class="code-line"><span class="line-num">6</span><span>    print("Niaz be barresi")</span></div>
+              <div class="code-line"><span class="line-num">7</span><span>else:</span></div>
+              <div class="code-line"><span class="line-num">8</span><span>    print("Gheyre mojaz")</span></div>
+            </div>
+
+            <div class="options-list" id="opts-q8" role="radiogroup" aria-label="گزینه‌های سوال ۸">
+              <label class="option-card">
+                <input type="radio" name="q8" value="a" onchange="handleRadioAnswer(8, 'a', this)">
+                <span class="option-text"><code class="inline-code" dir="ltr">Sabte nam kamel</code> (چون سن ۱۴ درست است)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q8" value="b" onchange="handleRadioAnswer(8, 'b', this)">
+                <span class="option-text"><code class="inline-code" dir="ltr">Niaz be barresi</code> (در <code class="inline-code" dir="ltr">and</code> هر دو شرط لازم است که برقرار نیست، اما در <code class="inline-code" dir="ltr">or</code> برقراری حداقل یک شرط کافی است)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q8" value="c" onchange="handleRadioAnswer(8, 'c', this)">
+                <span class="option-text"><code class="inline-code" dir="ltr">Gheyre mojaz</code> (چون پایه ۷ است و شرط برقرار نمی‌شود)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q8" value="d" onchange="handleRadioAnswer(8, 'd', this)">
+                <span class="option-text">هر دو عبارت اول و دوم چاپ می‌شوند</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q8"></div>
+          </article>
+        </section>
+
+        <!-- SECTION 3: Loops (Session 6) -->
+        <section class="exam-section" id="sec-3" aria-labelledby="sec-3-title">
+          <div class="section-header">
+            <h2 id="sec-3-title">بخش سوم: حلقه‌های تکرار <bdi dir="ltr">for</bdi> و <bdi dir="ltr">while</bdi> و دستور <bdi dir="ltr">break</bdi> (جلسه ۶)</h2>
+            <span class="section-meta">۲ سوال — ۳ نمره</span>
+          </div>
+
+          <!-- Q9 -->
+          <article class="question-block" id="q-block-9">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۹</span>
+                <h3 class="question-title">
+                  دو جای خالی را تکمیل کنید: حلقه <code class="inline-code" dir="ltr">for</code> دستورات را به تعداد مشخص تکرار می‌کند، اما حلقه (الف) دستورات را تا زمانی که یک شرط برقرار باشد تکرار می‌کند. همچنین برای خروج ناگهانی از داخل حلقه در شرایط خاص، از دستور (ب) استفاده می‌کنیم.
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۵ نمره</span>
+                <span class="points-badge">جای‌خالی</span>
+              </div>
+            </div>
+
+            <div class="dual-input-grid">
+              <div class="field-group">
+                <label class="field-label" for="input-q9a">جای خالی (الف) — نام حلقه شرطی</label>
+                <input type="text" id="input-q9a" class="text-input is-ltr" placeholder="نام دستور انگلیسی..." oninput="handleDualTextAnswer(9, 'a', this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-q9b">جای خالی (ب) — دستور خروج از حلقه</label>
+                <input type="text" id="input-q9b" class="text-input is-ltr" placeholder="نام دستور انگلیسی..." oninput="handleDualTextAnswer(9, 'b', this.value)">
+              </div>
+            </div>
+            <div class="q-feedback" id="fb-q9"></div>
+          </article>
+
+          <!-- Q10 -->
+          <article class="question-block" id="q-block-10">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۰</span>
+                <h3 class="question-title">
+                  خطایابی و ردیابی کد <code class="inline-code" dir="ltr">while</code>: با دقت خطوط کد زیر را دنبال کنید. در پایان اجرای این برنامه، دقیقاً چه اعدادی روی صفحه چاپ می‌شوند؟ (اگر خط <code class="inline-code" dir="ltr">x = x + 1</code> فراموش می‌شد چه اتفاقی می‌افتاد؟)
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۵ نمره</span>
+                <span class="points-badge">تحلیل کد</span>
+              </div>
+            </div>
+
+            <div class="code-box" dir="ltr" aria-label="کد پایتون سوال ۱۰">
+              <div class="code-line"><span class="line-num">1</span><span>x = 1</span></div>
+              <div class="code-line"><span class="line-num">2</span><span>while x &lt;= 4:</span></div>
+              <div class="code-line"><span class="line-num">3</span><span>    if x == 3:</span></div>
+              <div class="code-line"><span class="line-num">4</span><span>        break</span></div>
+              <div class="code-line"><span class="line-num">5</span><span>    print(x)</span></div>
+              <div class="code-line"><span class="line-num">6</span><span>    x = x + 1</span></div>
+            </div>
+
+            <div class="options-list" id="opts-q10" role="radiogroup" aria-label="گزینه‌های سوال ۱۰">
+              <label class="option-card">
+                <input type="radio" name="q10" value="a" onchange="handleRadioAnswer(10, 'a', this)">
+                <span class="option-text">اعداد <code class="inline-code" dir="ltr">1, 2, 3, 4</code> چاپ می‌شوند</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q10" value="b" onchange="handleRadioAnswer(10, 'b', this)">
+                <span class="option-text">فقط اعداد <code class="inline-code" dir="ltr">1</code> و <code class="inline-code" dir="ltr">2</code> چاپ می‌شوند؛ چون در <code class="inline-code" dir="ltr">x == 3</code> دستور <code class="inline-code" dir="ltr">break</code> حلقه را می‌شکند (و اگر خط ۶ نبود حلقه بی‌نهایت رخ می‌داد)</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q10" value="c" onchange="handleRadioAnswer(10, 'c', this)">
+                <span class="option-text">اعداد <code class="inline-code" dir="ltr">1, 2, 3</code> چاپ می‌شوند و سپس متوقف می‌شود</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q10" value="d" onchange="handleRadioAnswer(10, 'd', this)">
+                <span class="option-text">هیچ عددی چاپ نمی‌شود</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q10"></div>
+          </article>
+        </section>
+
+        <!-- SECTION 4: AI Concepts (Dataset, GIGO, Bias, Hallucination) -->
+        <section class="exam-section" id="sec-4" aria-labelledby="sec-4-title">
+          <div class="section-header">
+            <h2 id="sec-4-title">بخش چهارم: مفاهیم هوش مصنوعی؛ دیتاست، قانون GIGO، سوگیری و توهم (جلسات ۳ تا ۶)</h2>
+            <span class="section-meta">۳ سوال — ۳.۵ نمره</span>
+          </div>
+
+          <!-- Q11 -->
+          <article class="question-block" id="q-block-11">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۱</span>
+                <h3 class="question-title">
+                  به انبار بزرگ عکس‌ها، متن‌ها یا صداهایی که برای آموزش یک مدل هوش مصنوعی به آن می‌دهیم <strong>دیتاست (Dataset)</strong> می‌گویند. اگر این دیتاست ناقص و بی‌کیفیت باشد، خروجی مدل هم غلط خواهد بود. این اصل در هوش مصنوعی به چه نامی شناخته می‌شود؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱ نمره</span>
+                <span class="points-badge">تستی</span>
+              </div>
+            </div>
+
+            <div class="options-list" id="opts-q11" role="radiogroup" aria-label="گزینه‌های سوال ۱۱">
+              <label class="option-card">
+                <input type="radio" name="q11" value="a" onchange="handleRadioAnswer(11, 'a', this)">
+                <span class="option-text">قانون <bdi dir="ltr">GIGO (Garbage In, Garbage Out)</bdi> یعنی «ورودی بی‌کیفیت = خروجی بی‌کیفیت»</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q11" value="b" onchange="handleRadioAnswer(11, 'b', this)">
+                <span class="option-text">برنامه‌نویسی سنتی مبتنی بر <code class="inline-code" dir="ltr">if / else</code></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q11" value="c" onchange="handleRadioAnswer(11, 'c', this)">
+                <span class="option-text">الگوریتم حلقه تکرار بی‌نهایت</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q11" value="d" onchange="handleRadioAnswer(11, 'd', this)">
+                <span class="option-text">تبدیل نوع داده متنی به عدد صحیح</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q11"></div>
+          </article>
+
+          <!-- Q12 -->
+          <article class="question-block" id="q-block-12">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۲</span>
+                <h3 class="question-title">
+                  سناریوی واقعی: یک شرکت برای غربالگری رزومه‌های شغلی، هوش مصنوعی خود را فقط با پرونده‌های ۵۰ سال گذشته مدیران آقا آموزش داده است. در نتیجه، سیستم امروز رزومه‌های بسیار قوی خانم‌ها را رد می‌کند. این خطا در هوش مصنوعی چه نام دارد و علت آن چیست؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۲۵ نمره</span>
+                <span class="points-badge">تستی</span>
+              </div>
+            </div>
+
+            <div class="options-list" id="opts-q12" role="radiogroup" aria-label="گزینه‌های سوال ۱۲">
+              <label class="option-card">
+                <input type="radio" name="q12" value="a" onchange="handleRadioAnswer(12, 'a', this)">
+                <span class="option-text">خطای تورفتگی کد — به دلیل استفاده نکردن از حلقه <code class="inline-code" dir="ltr">while</code></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q12" value="b" onchange="handleRadioAnswer(12, 'b', this)">
+                <span class="option-text">خطای سوگیری (<bdi dir="ltr">Bias</bdi>) — به دلیل یک‌طرفه و ناعادلانه بودن دیتاست آموزشی</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q12" value="c" onchange="handleRadioAnswer(12, 'c', this)">
+                <span class="option-text">بینایی ماشین — به دلیل کیفیت پایین دوربین‌های شرکت</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q12" value="d" onchange="handleRadioAnswer(12, 'd', this)">
+                <span class="option-text">خطای اتصال رشته — به دلیل فراموش کردن کوتیشن</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q12"></div>
+          </article>
+
+          <!-- Q13 -->
+          <article class="question-block" id="q-block-13">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۳</span>
+                <h3 class="question-title">
+                  مدل‌های زبانی (مانند چت‌بات‌ها) بر اساس حساب احتمالات «کلمه بعدی» را حدس می‌زنند. وقتی هوش مصنوعی یک پاسخ کاملاً غلط، ساختگی و خیالی را با اعتمادبه‌نفس کامل و لحن علمی تحویل می‌دهد، به این خطا چه می‌گویند؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۲۵ نمره</span>
+                <span class="points-badge">جای‌خالی</span>
+              </div>
+            </div>
+
+            <div class="field-group" style="max-width: 340px;">
+              <label class="field-label" for="input-q13">نام این خطای هوش مصنوعی (به فارسی یا انگلیسی بنویسید)</label>
+              <span class="field-hint">مثال: می‌توانید معادل فارسی یا عبارت انگلیسی آن را وارد کنید</span>
+              <input type="text" id="input-q13" class="text-input" placeholder="نام خطا..." oninput="handleTextAnswer(13, this.value)">
+            </div>
+            <div class="q-feedback" id="fb-q13"></div>
+          </article>
+        </section>
+
+        <!-- SECTION 5: Prompt Engineering -->
+        <section class="exam-section" id="sec-5" aria-labelledby="sec-5-title">
+          <div class="section-header">
+            <h2 id="sec-5-title">بخش پنجم: مهندسی پرامپت (تفاوت با سرچ گوگل و فرمول ۴ وجهی)</h2>
+            <span class="section-meta">۳ سوال — ۳.۵ نمره</span>
+          </div>
+
+          <!-- Q14 -->
+          <article class="question-block" id="q-block-14">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۴</span>
+                <h3 class="question-title">
+                  تفاوت اصلی «جستجو در گوگل» با «نوشتن پرامپت برای هوش مصنوعی» در چیست؟
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱ نمره</span>
+                <span class="points-badge">تستی</span>
+              </div>
+            </div>
+
+            <div class="options-list" id="opts-q14" role="radiogroup" aria-label="گزینه‌های سوال ۱۴">
+              <label class="option-card">
+                <input type="radio" name="q14" value="a" onchange="handleRadioAnswer(14, 'a', this)">
+                <span class="option-text">هیچ تفاوتی ندارند و در هر دو باید فقط دو یا سه کلمه کلیدی کوتاه نوشت</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q14" value="b" onchange="handleRadioAnswer(14, 'b', this)">
+                <span class="option-text">در گوگل با کلیدواژه دنبال صفحاتِ از پیش نوشته‌شده می‌گردیم، اما در پرامپت با دادن نقش، زمینه و دستور دقیق، از هوش مصنوعی می‌خواهیم یک پاسخ سفارشی و جدید تولید کند</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q14" value="c" onchange="handleRadioAnswer(14, 'c', this)">
+                <span class="option-text">پرامپت فقط برای تولید عکس است و گوگل فقط برای کدهای پایتون</span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="q14" value="d" onchange="handleRadioAnswer(14, 'd', this)">
+                <span class="option-text">هوش مصنوعی همیشه بدون پرامپت دقیق هم دقیقا می‌داند در ذهن ما چه می‌گذرد</span>
+              </label>
+            </div>
+            <div class="q-feedback" id="fb-q14"></div>
+          </article>
+
+          <!-- Q15 -->
+          <article class="question-block" id="q-block-15">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۵</span>
+                <h3 class="question-title">
+                  تشخیص فرمول ۴ وجهی پرامپت (<bdi dir="ltr">Role, Context, Task, Format</bdi>): پرامپت زیر به ۴ بخش تقسیم شده است. برای هر بخش، عنوان صحیح آن را انتخاب کنید.
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۲۵ نمره</span>
+                <span class="points-badge">تطبیق اجزا</span>
+              </div>
+            </div>
+
+            <div class="match-grid">
+              <div class="match-row">
+                <div class="match-quote">«تو یک معلم شوخ‌طبع و متخصص هوش مصنوعی هستی.»</div>
+                <div class="field-group">
+                  <label class="field-label" for="match-15-1" style="font-size: var(--label-size);">بخش اول چیست؟</label>
+                  <select id="match-15-1" class="select-input" onchange="handleMatchAnswer(15, 0, this.value)">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="role">نقش (Role)</option>
+                    <option value="context">زمینه (Context)</option>
+                    <option value="task">وظیفه (Task)</option>
+                    <option value="format">قالب خروجی (Format)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="match-row">
+                <div class="match-quote">«مخاطبان تو دانش‌آموزان ۱۴ ساله پایه هشتم هستند که اولین بار است این مبحث را می‌شنوند.»</div>
+                <div class="field-group">
+                  <label class="field-label" for="match-15-2" style="font-size: var(--label-size);">بخش دوم چیست؟</label>
+                  <select id="match-15-2" class="select-input" onchange="handleMatchAnswer(15, 1, this.value)">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="role">نقش (Role)</option>
+                    <option value="context">زمینه (Context)</option>
+                    <option value="task">وظیفه (Task)</option>
+                    <option value="format">قالب خروجی (Format)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="match-row">
+                <div class="match-quote">«تفاوت برنامه‌نویسی سنتی و یادگیری ماشین را با یک مثال روزمره توضیح بده.»</div>
+                <div class="field-group">
+                  <label class="field-label" for="match-15-3" style="font-size: var(--label-size);">بخش سوم چیست؟</label>
+                  <select id="match-15-3" class="select-input" onchange="handleMatchAnswer(15, 2, this.value)">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="role">نقش (Role)</option>
+                    <option value="context">زمینه (Context)</option>
+                    <option value="task">وظیفه (Task)</option>
+                    <option value="format">قالب خروجی (Format)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="match-row">
+                <div class="match-quote">«خروجی را فقط در ۳ مورد بولت‌دار و حداکثر در ۸۰ کلمه بنویس.»</div>
+                <div class="field-group">
+                  <label class="field-label" for="match-15-4" style="font-size: var(--label-size);">بخش چهارم چیست؟</label>
+                  <select id="match-15-4" class="select-input" onchange="handleMatchAnswer(15, 3, this.value)">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="role">نقش (Role)</option>
+                    <option value="context">زمینه (Context)</option>
+                    <option value="task">وظیفه (Task)</option>
+                    <option value="format">قالب خروجی (Format)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="q-feedback" id="fb-q15"></div>
+          </article>
+
+          <!-- Q16 -->
+          <article class="question-block" id="q-block-16">
+            <div class="question-head">
+              <div class="question-title-wrap">
+                <span class="step-badge">۱۶</span>
+                <h3 class="question-title">
+                  کارگاه عملی مهندسی پرامپت: می‌خواهید از هوش مصنوعی کمک بگیرید تا مفهوم <strong>«خطای سوگیری (Bias) یا خطای توهم (Hallucination)»</strong> را برای هم‌کلاسی‌های پایه هشتمی شما توضیح دهد. با پر کردن هر ۴ جزء فرمول، یک پرامپت حرفه‌ای بنویسید.
+                </h3>
+              </div>
+              <div class="question-badges">
+                <span class="points-badge">۱.۲۵ نمره</span>
+                <span class="points-badge">مهندسی پرامپت</span>
+              </div>
+            </div>
+
+            <div class="prompt-builder-grid">
+              <div class="field-group">
+                <label class="field-label" for="p16-role">۱. نقش (<bdi dir="ltr">Role</bdi>)</label>
+                <span class="field-hint">هوش مصنوعی در چه نقشی ظاهر شود؟</span>
+                <input type="text" id="p16-role" class="text-input" placeholder="مثال: تو یک معلم علوم کامپیوتر دلسوز هستی" oninput="handlePromptBuilder(16)">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="p16-context">۲. زمینه (<bdi dir="ltr">Context</bdi>)</label>
+                <span class="field-hint">شرایط، هدف و مخاطب (مثلاً دانش‌آموز ۱۴ ساله)</span>
+                <input type="text" id="p16-context" class="text-input" placeholder="مثال: برای کلاس هشتم و آمادگی امتحان می‌خواهم" oninput="handlePromptBuilder(16)">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="p16-task">۳. وظیفه (<bdi dir="ltr">Task</bdi>)</label>
+                <span class="field-hint">دقیقاً چه کاری انجام دهد؟</span>
+                <input type="text" id="p16-task" class="text-input" placeholder="مثال: خطای سوگیری را با مثال واقعی توضیح بده" oninput="handlePromptBuilder(16)">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="p16-format">۴. قالب خروجی (<bdi dir="ltr">Format</bdi>)</label>
+                <span class="field-hint">تعداد خط، بولت، جدول یا لحن پاسخ</span>
+                <input type="text" id="p16-format" class="text-input" placeholder="مثال: در ۳ نکته کوتاه و لحن ساده" oninput="handlePromptBuilder(16)">
+              </div>
+            </div>
+
+            <div class="prompt-preview" aria-live="polite">
+              <div class="prompt-preview-title">پیش‌نمایش پرامپت نهایی ترکیبی شما:</div>
+              <p class="prompt-preview-text" id="p16-preview">با پر کردن کادرهای بالا، پرامپت مهندسی‌شده شما اینجا ساخته می‌شود…</p>
+            </div>
+            <div class="q-feedback" id="fb-q16"></div>
+          </article>
+        </section>
+
+        <!-- Submission & Inline Confirmation Area -->
+        <section class="exam-section" aria-label="ثبت نهایی آزمون">
+          <div id="submit-alert" class="inline-banner inline-banner--warning" role="alert">
+            <h3 id="submit-alert-title">توجه</h3>
+            <p id="submit-alert-msg"></p>
+            <div class="btn-row" id="submit-confirm-actions" style="display:none; margin-top: var(--space-sm);">
+              <button type="button" class="button" onclick="confirmSubmitExam()">بله، ثبت و تصحیح نهایی انجام شود</button>
+              <button type="button" class="button button--secondary" onclick="cancelSubmitWarning()">بازگشت و تکمیل سوالات</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-submit-exam" class="button" onclick="attemptSubmitExam()">
+              ثبت نهایی و تصحیح آزمون
+            </button>
+            <button type="button" id="btn-reset-exam" class="button button--secondary" onclick="resetExam(this)">
+              پاک کردن پاسخ‌ها و شروع مجدد
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Sidebar Navigator -->
+      <aside class="nav-panel" aria-label="نقشه سوالات و وضعیت آزمون">
+        <h2>نقشه سوالات (۱ تا ۱۶)</h2>
+        <div class="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="answered-count-text">۰ از ۱۶ پاسخ داده‌شده</span>
+          <span id="answered-pct-text">۰٪</span>
+        </div>
+
+        <div class="q-map" id="q-map">
+          <!-- Buttons 1-16 populated dynamically -->
+        </div>
+
+        <ul class="legend-list">
+          <li class="legend-item">
+            <span class="legend-swatch"></span>
+            <span>پاسخ داده‌نشده</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-swatch legend-swatch--answered"></span>
+            <span>پاسخ داده‌شده</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-swatch legend-swatch--correct"></span>
+            <span>پاسخ صحیح (پس از تصحیح)</span>
+          </li>
+          <li class="legend-item">
+            <span class="legend-swatch legend-swatch--wrong"></span>
+            <span>نیازمند مرور (پس از تصحیح)</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="exam-footer">
+      <span>منبع آموزشی: جزوه کارگاه برنامه‌نویسی پایتون و هوش مصنوعی (جلسات ۱ تا ۶ و مهندسی پرامپت) — پایه هشتم دبیرستان هدایت</span>
+      <span>نسخه مستقل تک‌فایل (بدون نیاز به سرور یا اینترنت)</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Exam state object
+    var examState = {
+      studentName: ``,
+      studentClass: ``,
+      answers: {
+        1: ``,
+        2: ``,
+        3: ``,
+        4: ``,
+        5: ``,
+        6: ``,
+        7: ``,
+        8: ``,
+        9: { a: ``, b: `` },
+        10: ``,
+        11: ``,
+        12: ``,
+        13: ``,
+        14: ``,
+        15: [``, ``, ``, ``],
+        16: { role: ``, context: ``, task: ``, format: `` }
+      },
+      submitted: false,
+      elapsedSeconds: 0,
+      lastGrading: null
+    };
+
+    var timerIntervalId = null;
+
+    var TOPICS = [
+      { id: `basics`, name: `مبانی پایتون و فلوچارت`, qIds: [1, 2, 3, 4], maxPoints: 4.5 },
+      { id: `logic`, name: `شرط‌ها و عملگرهای منطقی`, qIds: [5, 6, 7, 8], maxPoints: 5.5 },
+      { id: `loops`, name: `حلقه‌های for و while و break`, qIds: [9, 10], maxPoints: 3.0 },
+      { id: `ai`, name: `دیتاست، GIGO، سوگیری و توهم`, qIds: [11, 12, 13], maxPoints: 3.5 },
+      { id: `prompt`, name: `مهندسی پرامپت ۴ وجهی`, qIds: [14, 15, 16], maxPoints: 3.5 }
+    ];
+
+    var QUESTION_META = {
+      1: {
+        max: 1.0,
+        explanation: `در پایتون اعداد بدون کوتیشن از نوع عدد صحیح (int) هستند و جمع ریاضی می‌شوند (10 + 5 = 15)، اما مقادیر داخل کوتیشن رشته متنی (str) هستند و علامت + آن‌ها را کنار هم می‌چسباند ("10" + "5" = "105").`
+      },
+      2: {
+        max: 1.0,
+        explanation: `پاسخ صحیح: int() یا int. دستور input() همیشه خروجی متنی (str) می‌دهد؛ بنابراین برای انجام عملیات ریاضی باید بنویسیم int(input(...)).`
+      },
+      3: {
+        max: 1.0,
+        explanation: `در نقشه فلوچارت، «لوزی» نشانه تصمیم‌گیری و دوراهی شرطی (if / else) است و «متوازی‌الاضلاع» برای دریافت ورودی (input) یا نمایش خروجی (print) به کار می‌رود.`
+      },
+      4: {
+        max: 1.5,
+        explanation: `کاربر عدد 10 را وارد کرده و x برابر 10 می‌شود. حلقه for i in range(2) دستور print(x + 5) را دقیقاً ۲ بار اجرا می‌کند و مقدار x تغییر نمی‌کند؛ پس خروجی در دو خط متوالی 15 و 15 است.`
+      },
+      5: {
+        max: 1.0,
+        explanation: `پاسخ صحیح: == (دو مساوی کنار هم). تک‌مساوی (=) مقدار را داخل متغیر می‌ریزد، ولی دو مساوی (==) برابری دو مقدار را مقایسه می‌کند.`
+      },
+      6: {
+        max: 1.5,
+        explanation: `پاسخ صحیح: Ghabool. چون نمره 65 بزرگ‌تر یا مساوی 80 نیست (شرط اول غلط)، اما بزرگ‌تر یا مساوی 50 هست؛ بنابراین شرط elif اجرا شده و Ghabool چاپ می‌شود.`
+      },
+      7: {
+        max: 1.5,
+        explanation: `بر اساس قوانین سه‌گانه شرط: در انتهای خط if باید علامت دو نقطه (:) گذاشت، و در پایتون جلوی دستور else هرگز شرط نمی‌نویسند (فقط باید else: نوشته شود).`
+      },
+      8: {
+        max: 1.5,
+        explanation: `در خط ۳ عملگر and می‌خواهد هر دو شرط درست باشند که paye == 8 غلط است. در خط ۵ عملگر or کافی است حداقل یکی درست باشد (sen >= 14 درست است)، پس خروجی Niaz be barresi چاپ می‌شود.`
+      },
+      9: {
+        max: 1.5,
+        explanation: `پاسخ صحیح: الف) while  —  ب) break. حلقه while تا زمانی که شرط برقرار است ادامه می‌یابد و دستور break فوراً حلقه را متوقف می‌کند.`
+      },
+      10: {
+        max: 1.5,
+        explanation: `برای x=1 و x=2 چاپ انجام می‌شود. وقتی x به 3 می‌رسد، شرط if x == 3 درست شده و دستور break پیش از print اجرا می‌شود و حلقه را می‌بندد؛ پس فقط 1 و 2 چاپ می‌شوند.`
+      },
+      11: {
+        max: 1.0,
+        explanation: `قانون طلایی GIGO (Garbage In, Garbage Out) یعنی اگر داده‌های آموزشی (دیتاست) بی‌کیفیت یا ناقص باشند، مدل هوش مصنوعی نیز خروجی غلط تولید می‌کند.`
+      },
+      12: {
+        max: 1.25,
+        explanation: `وقتی دیتاست آموزشی یک‌طرفه یا ناعادلانه باشد (مثلاً فقط شامل یک گروه خاص باشد)، مدل هوش مصنوعی دچار خطای سوگیری (Bias) در قضاوت‌های واقعی می‌شود.`
+      },
+      13: {
+        max: 1.25,
+        explanation: `پاسخ صحیح: توهم (Hallucination). مدل‌های زبانی احتمال کلمه بعدی را حدس می‌زنند و گاهی اطلاعات نادرست یا ساختگی را با لحن کاملاً مطمئن تولید می‌کنند.`
+      },
+      14: {
+        max: 1.0,
+        explanation: `موتور جستجوی گوگل بر پایه کلیدواژه‌ها صفحات آماده وب را پیدا می‌کند، اما در پرامپت‌نویسی با دادن نقش، زمینه، وظیفه و قالب، هوش مصنوعی یک پاسخ تازه و اختصاصی برای نیاز شما تولید می‌کند.`
+      },
+      15: {
+        max: 1.25,
+        explanation: `ترتیب صحیح فرمول ۴ وجهی: ۱) نقش (Role): معلم شوخ‌طبع؛ ۲) زمینه (Context): دانش‌آموزان ۱۴ ساله پایه هشتم؛ ۳) وظیفه (Task): توضیح با مثال روزمره؛ ۴) قالب خروجی (Format): ۳ مورد بولت‌دار و حداکثر ۸۰ کلمه.`
+      },
+      16: {
+        max: 1.25,
+        explanation: `یک پرامپت استاندارد باید هر ۴ بخش Role (تعیین نقش)، Context (شرایط/مخاطب پایه هشتم)، Task (فعل مشخص برای توضیح سوگیری یا توهم) و Format (محدودیت تعداد خط، بولت یا لحن) را به طور شفاف داشته باشد.`
+      }
+    };
+
+    function toPersianDigits(val) {
+      var str = String(val);
+      var digits = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return str.replace(/\d/g, function(d) {
+        return digits[Number(d)];
+      });
+    }
+
+    function normalizeAscii(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ``);
+    }
+
+    function normalizePersian(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/ي/g, `ی`)
+        .replace(/ك/g, `ک`)
+        .replace(/\u200c/g, ` `)
+        .replace(/\s+/g, ` `);
+    }
+
+    function formatTime(totalSec) {
+      var mins = Math.floor(totalSec / 60);
+      var secs = totalSec % 60;
+      var mm = mins < 10 ? `0` + mins : String(mins);
+      var ss = secs < 10 ? `0` + secs : String(secs);
+      return mm + `:` + ss;
+    }
+
+    function startTimer() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(function() {
+        if (examState.submitted) return;
+        examState.elapsedSeconds += 1;
+        var el = document.getElementById(`timer-display`);
+        if (el) {
+          el.innerHTML = `زمان: <bdi dir="ltr">` + formatTime(examState.elapsedSeconds) + `</bdi>`;
+        }
+      }, 1000);
+    }
+
+    function isQuestionAnswered(qId) {
+      var ans = examState.answers[qId];
+      if (qId === 9) {
+        return Boolean(ans && ans.a.trim() && ans.b.trim());
+      }
+      if (qId === 15) {
+        return Array.isArray(ans) && ans.every(function(v) { return Boolean(v); });
+      }
+      if (qId === 16) {
+        return Boolean(
+          ans &&
+          ans.role.trim() &&
+          ans.context.trim() &&
+          ans.task.trim() &&
+          ans.format.trim()
+        );
+      }
+      return Boolean(String(ans || ``).trim());
+    }
+
+    function buildQuestionMap() {
+      var mapEl = document.getElementById(`q-map`);
+      if (!mapEl) return;
+      mapEl.innerHTML = ``;
+      for (var i = 1; i <= 16; i++) {
+        (function(qNum) {
+          var btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `q-map-btn`;
+          btn.id = `qmap-btn-` + qNum;
+          btn.textContent = toPersianDigits(qNum);
+          btn.setAttribute(`aria-label`, `رفتن به سوال ` + toPersianDigits(qNum));
+          btn.onclick = function() { scrollToQuestion(qNum); };
+          mapEl.appendChild(btn);
+        })(i);
+      }
+      updateProgressUI();
+    }
+
+    function scrollToQuestion(qNum) {
+      var target = document.getElementById(`q-block-` + qNum);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function updateProgressUI() {
+      var answeredCount = 0;
+      for (var i = 1; i <= 16; i++) {
+        var answered = isQuestionAnswered(i);
+        if (answered) answeredCount += 1;
+        var btn = document.getElementById(`qmap-btn-` + i);
+        if (btn) {
+          btn.classList.remove(`is-answered`, `is-correct`, `is-partial`, `is-wrong`);
+          if (examState.submitted && examState.lastGrading && examState.lastGrading.details[i]) {
+            var res = examState.lastGrading.details[i];
+            if (res.earned >= res.max) {
+              btn.classList.add(`is-correct`);
+            } else if (res.earned > 0) {
+              btn.classList.add(`is-partial`);
+            } else {
+              btn.classList.add(`is-wrong`);
+            }
+          } else if (answered) {
+            btn.classList.add(`is-answered`);
+          }
+        }
+      }
+
+      var pct = Math.round((answeredCount / 16) * 100);
+      var barFill = document.getElementById(`progress-bar-fill`);
+      var barWrap = document.getElementById(`progress-bar-wrap`);
+      var countText = document.getElementById(`answered-count-text`);
+      var pctText = document.getElementById(`answered-pct-text`);
+
+      if (barFill) barFill.style.width = pct + `%`;
+      if (barWrap) barWrap.setAttribute(`aria-valuenow`, String(answeredCount));
+      if (countText) countText.textContent = toPersianDigits(answeredCount) + ` از ۱۶ پاسخ داده‌شده`;
+      if (pctText) pctText.textContent = toPersianDigits(pct) + `٪`;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(examState);
+        }
+      } catch (e) {
+        // Silently ignore in standalone offline hosting
+      }
+    }
+
+    function handleStudentInput() {
+      var nameEl = document.getElementById(`student-name`);
+      var classEl = document.getElementById(`student-class`);
+      var boxEl = document.getElementById(`student-box`);
+      var errName = document.getElementById(`err-student-name`);
+      var errClass = document.getElementById(`err-student-class`);
+
+      if (nameEl) examState.studentName = nameEl.value;
+      if (classEl) examState.studentClass = classEl.value;
+
+      if (examState.studentName.trim().length >= 3 && errName) {
+        errName.classList.remove(`is-visible`);
+      }
+      if (examState.studentClass && errClass) {
+        errClass.classList.remove(`is-visible`);
+      }
+      if (examState.studentName.trim().length >= 3 && examState.studentClass && boxEl) {
+        boxEl.classList.remove(`has-error`);
+      }
+
+      persistState();
+    }
+
+    function handleRadioAnswer(qId, value, inputEl) {
+      if (examState.submitted) return;
+      examState.answers[qId] = value;
+      var container = document.getElementById(`opts-q` + qId);
+      if (container) {
+        var cards = container.querySelectorAll(`.option-card`);
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.remove(`is-selected`);
+        }
+        if (inputEl && inputEl.parentElement) {
+          inputEl.parentElement.classList.add(`is-selected`);
+        }
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleTextAnswer(qId, value) {
+      if (examState.submitted) return;
+      examState.answers[qId] = value;
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleDualTextAnswer(qId, part, value) {
+      if (examState.submitted) return;
+      if (!examState.answers[qId] || typeof examState.answers[qId] !== `object`) {
+        examState.answers[qId] = { a: ``, b: `` };
+      }
+      examState.answers[qId][part] = value;
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleMatchAnswer(qId, index, value) {
+      if (examState.submitted) return;
+      if (!Array.isArray(examState.answers[qId])) {
+        examState.answers[qId] = [``, ``, ``, ``];
+      }
+      examState.answers[qId][index] = value;
+      updateProgressUI();
+      persistState();
+    }
+
+    function handlePromptBuilder(qId) {
+      if (examState.submitted) return;
+      var roleEl = document.getElementById(`p16-role`);
+      var ctxEl = document.getElementById(`p16-context`);
+      var taskEl = document.getElementById(`p16-task`);
+      var fmtEl = document.getElementById(`p16-format`);
+
+      var role = roleEl ? roleEl.value : ``;
+      var context = ctxEl ? ctxEl.value : ``;
+      var task = taskEl ? taskEl.value : ``;
+      var format = fmtEl ? fmtEl.value : ``;
+
+      examState.answers[qId] = {
+        role: role,
+        context: context,
+        task: task,
+        format: format
+      };
+
+      updatePromptPreview();
+      updateProgressUI();
+      persistState();
+    }
+
+    function updatePromptPreview() {
+      var prevEl = document.getElementById(`p16-preview`);
+      if (!prevEl) return;
+      var p = examState.answers[16];
+      var parts = [];
+      if (p.role.trim()) parts.push(`[نقش]: ` + p.role.trim());
+      if (p.context.trim()) parts.push(`[زمینه]: ` + p.context.trim());
+      if (p.task.trim()) parts.push(`[وظیفه]: ` + p.task.trim());
+      if (p.format.trim()) parts.push(`[قالب]: ` + p.format.trim());
+
+      if (parts.length === 0) {
+        prevEl.textContent = `با پر کردن کادرهای بالا، پرامپت مهندسی‌شده شما اینجا ساخته می‌شود…`;
+      } else {
+        prevEl.textContent = parts.join(`\n`);
+      }
+    }
+
+    function gradeExam() {
+      var details = {};
+      var a = examState.answers;
+
+      // Q1 (radio: b)
+      details[1] = {
+        earned: a[1] === `b` ? 1.0 : 0,
+        max: 1.0,
+        correctChoice: `b`,
+        studentText: a[1] || `بدون پاسخ`
+      };
+
+      // Q2 (blank: int() or int)
+      var q2Norm = normalizeAscii(a[2]);
+      var q2Correct = q2Norm === `int` || q2Norm === `int()`;
+      details[2] = {
+        earned: q2Correct ? 1.0 : 0,
+        max: 1.0,
+        studentText: a[2].trim() || `بدون پاسخ`
+      };
+
+      // Q3 (radio: b)
+      details[3] = {
+        earned: a[3] === `b` ? 1.0 : 0,
+        max: 1.0,
+        correctChoice: `b`,
+        studentText: a[3] || `بدون پاسخ`
+      };
+
+      // Q4 (radio: b)
+      details[4] = {
+        earned: a[4] === `b` ? 1.5 : 0,
+        max: 1.5,
+        correctChoice: `b`,
+        studentText: a[4] || `بدون پاسخ`
+      };
+
+      // Q5 (blank: ==)
+      var q5Norm = normalizeAscii(a[5]);
+      details[5] = {
+        earned: q5Norm === `==` ? 1.0 : 0,
+        max: 1.0,
+        studentText: a[5].trim() || `بدون پاسخ`
+      };
+
+      // Q6 (blank: Ghabool, accept case-insensitive & Persian equivalent if clearly written)
+      var q6Norm = normalizeAscii(a[6]).replace(/["']/g, ``);
+      var q6Correct = q6Norm === `ghabool` || q6Norm === `ghabol`;
+      details[6] = {
+        earned: q6Correct ? 1.5 : 0,
+        max: 1.5,
+        studentText: a[6].trim() || `بدون پاسخ`
+      };
+
+      // Q7 (radio: b)
+      details[7] = {
+        earned: a[7] === `b` ? 1.5 : 0,
+        max: 1.5,
+        correctChoice: `b`,
+        studentText: a[7] || `بدون پاسخ`
+      };
+
+      // Q8 (radio: b)
+      details[8] = {
+        earned: a[8] === `b` ? 1.5 : 0,
+        max: 1.5,
+        correctChoice: `b`,
+        studentText: a[8] || `بدون پاسخ`
+      };
+
+      // Q9 (dual blank: while + break)
+      var q9aOk = normalizeAscii(a[9].a).replace(/[:()]/g, ``) === `while`;
+      var q9bOk = normalizeAscii(a[9].b).replace(/[:()]/g, ``) === `break`;
+      var q9Score = (q9aOk ? 0.75 : 0) + (q9bOk ? 0.75 : 0);
+      details[9] = {
+        earned: q9Score,
+        max: 1.5,
+        partA: q9aOk,
+        partB: q9bOk,
+        studentText: (a[9].a.trim() || `—`) + ` / ` + (a[9].b.trim() || `—`)
+      };
+
+      // Q10 (radio: b)
+      details[10] = {
+        earned: a[10] === `b` ? 1.5 : 0,
+        max: 1.5,
+        correctChoice: `b`,
+        studentText: a[10] || `بدون پاسخ`
+      };
+
+      // Q11 (radio: a)
+      details[11] = {
+        earned: a[11] === `a` ? 1.0 : 0,
+        max: 1.0,
+        correctChoice: `a`,
+        studentText: a[11] || `بدون پاسخ`
+      };
+
+      // Q12 (radio: b)
+      details[12] = {
+        earned: a[12] === `b` ? 1.25 : 0,
+        max: 1.25,
+        correctChoice: `b`,
+        studentText: a[12] || `بدون پاسخ`
+      };
+
+      // Q13 (blank: توهم or hallucination)
+      var q13Per = normalizePersian(a[13]);
+      var q13En = normalizeAscii(a[13]);
+      var q13Ok = q13Per.indexOf(`توهم`) !== -1 || q13En.indexOf(`hallucination`) !== -1;
+      details[13] = {
+        earned: q13Ok ? 1.25 : 0,
+        max: 1.25,
+        studentText: a[13].trim() || `بدون پاسخ`
+      };
+
+      // Q14 (radio: b)
+      details[14] = {
+        earned: a[14] === `b` ? 1.0 : 0,
+        max: 1.0,
+        correctChoice: `b`,
+        studentText: a[14] || `بدون پاسخ`
+      };
+
+      // Q15 (match 4 items: role, context, task, format)
+      var expected15 = [`role`, `context`, `task`, `format`];
+      var correct15Count = 0;
+      for (var k = 0; k < 4; k++) {
+        if (a[15][k] === expected15[k]) correct15Count += 1;
+      }
+      var q15Score = 0;
+      if (correct15Count === 4) q15Score = 1.25;
+      else if (correct15Count === 3) q15Score = 1.0;
+      else if (correct15Count === 2) q15Score = 0.5;
+      else if (correct15Count === 1) q15Score = 0.25;
+      details[15] = {
+        earned: q15Score,
+        max: 1.25,
+        correctCount: correct15Count,
+        studentText: toPersianDigits(correct15Count) + ` از ۴ تطبیق صحیح`
+      };
+
+      // Q16 (Prompt Builder rubric: 4 meaningful fields)
+      var p16 = a[16];
+      var rOk = p16.role.trim().length >= 5;
+      var cOk = p16.context.trim().length >= 5;
+      var tOk = p16.task.trim().length >= 6;
+      var fOk = p16.format.trim().length >= 5;
+      var filledCount16 = (rOk ? 1 : 0) + (cOk ? 1 : 0) + (tOk ? 1 : 0) + (fOk ? 1 : 0);
+      var q16Score = 0;
+      if (filledCount16 === 4) q16Score = 1.25;
+      else if (filledCount16 === 3) q16Score = 1.0;
+      else if (filledCount16 === 2) q16Score = 0.5;
+      else if (filledCount16 === 1) q16Score = 0.25;
+      details[16] = {
+        earned: q16Score,
+        max: 1.25,
+        filledCount: filledCount16,
+        studentText: toPersianDigits(filledCount16) + ` بخش از ۴ بخش تکمیل شده`
+      };
+
+      var totalEarned = 0;
+      for (var q = 1; q <= 16; q++) {
+        totalEarned += details[q].earned;
+      }
+      totalEarned = Math.round(totalEarned * 100) / 100;
+
+      var topicResults = [];
+      for (var t = 0; t < TOPICS.length; t++) {
+        var topic = TOPICS[t];
+        var tScore = 0;
+        for (var j = 0; j < topic.qIds.length; j++) {
+          tScore += details[topic.qIds[j]].earned;
+        }
+        tScore = Math.round(tScore * 100) / 100;
+        topicResults.push({
+          id: topic.id,
+          name: topic.name,
+          earned: tScore,
+          max: topic.maxPoints,
+          pct: Math.round((tScore / topic.maxPoints) * 100)
+        });
+      }
+
+      return {
+        totalEarned: totalEarned,
+        totalMax: 20,
+        details: details,
+        topicResults: topicResults
+      };
+    }
+
+    function attemptSubmitExam() {
+      var nameEl = document.getElementById(`student-name`);
+      var classEl = document.getElementById(`student-class`);
+      var boxEl = document.getElementById(`student-box`);
+      var errName = document.getElementById(`err-student-name`);
+      var errClass = document.getElementById(`err-student-class`);
+      var alertEl = document.getElementById(`submit-alert`);
+      var alertTitle = document.getElementById(`submit-alert-title`);
+      var alertMsg = document.getElementById(`submit-alert-msg`);
+      var confirmActions = document.getElementById(`submit-confirm-actions`);
+
+      var nameVal = nameEl ? nameEl.value.trim() : ``;
+      var classVal = classEl ? classEl.value : ``;
+      var hasStudentError = false;
+
+      if (nameVal.length < 3) {
+        hasStudentError = true;
+        if (errName) errName.classList.add(`is-visible`);
+      }
+      if (!classVal) {
+        hasStudentError = true;
+        if (errClass) errClass.classList.add(`is-visible`);
+      }
+
+      if (hasStudentError) {
+        if (boxEl) {
+          boxEl.classList.add(`has-error`);
+          boxEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+        }
+        if (alertEl && alertTitle && alertMsg && confirmActions) {
+          alertEl.className = `inline-banner inline-banner--error is-visible`;
+          alertTitle.textContent = `اطلاعات دانش‌آموز ناقص است`;
+          alertMsg.textContent = `لطفاً ابتدا نام و نام خانوادگی و شماره کلاس خود را در بالای صفحه وارد کنید.`;
+          confirmActions.style.display = `none`;
+        }
+        return;
+      }
+
+      // Check unanswered questions
+      var missing = [];
+      for (var i = 1; i <= 16; i++) {
+        if (!isQuestionAnswered(i)) missing.push(toPersianDigits(i));
+      }
+
+      if (missing.length > 0 && alertEl && alertTitle && alertMsg && confirmActions) {
+        alertEl.className = `inline-banner inline-banner--warning is-visible`;
+        alertTitle.textContent = `سوالات بی‌پاسخ دارید`;
+        alertMsg.textContent = `شما هنوز به ` + toPersianDigits(missing.length) + ` سوال (` + missing.join(`، `) + `) پاسخ نداده‌اید. آیا مایل به ثبت نهایی هستید؟`;
+        confirmActions.style.display = `flex`;
+        return;
+      }
+
+      confirmSubmitExam();
+    }
+
+    function cancelSubmitWarning() {
+      var alertEl = document.getElementById(`submit-alert`);
+      if (alertEl) alertEl.classList.remove(`is-visible`);
+    }
+
+    function confirmSubmitExam() {
+      cancelSubmitWarning();
+      examState.submitted = true;
+      examState.lastGrading = gradeExam();
+      renderGradedResults();
+      persistState();
+
+      var resPanel = document.getElementById(`results-panel`);
+      if (resPanel) {
+        resPanel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderGradedResults() {
+      var grading = examState.lastGrading;
+      if (!grading) return;
+
+      // Disable inputs & submit button
+      var allInputs = document.querySelectorAll(`#exam-main input, #exam-main select`);
+      for (var i = 0; i < allInputs.length; i++) {
+        allInputs[i].disabled = true;
+      }
+      var submitBtn = document.getElementById(`btn-submit-exam`);
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = `آزمون ثبت و تصحیح شد`;
+      }
+
+      var headerTag = document.getElementById(`header-status-tag`);
+      if (headerTag) {
+        headerTag.textContent = `تصحیح‌شده — نمره ` + toPersianDigits(grading.totalEarned) + ` از ۲۰`;
+        headerTag.className = `status-tag ` + (grading.totalEarned >= 16 ? `status-tag--positive` : grading.totalEarned >= 12 ? `status-tag--warning` : `status-tag--error`);
+      }
+
+      // Render top Results Dashboard
+      var resPanel = document.getElementById(`results-panel`);
+      var studentBadge = document.getElementById(`result-student-badge`);
+      var scoreBox = document.getElementById(`score-box`);
+      var scoreNum = document.getElementById(`final-score-display`);
+      var verdictEl = document.getElementById(`final-verdict-display`);
+      var adviceEl = document.getElementById(`final-advice-display`);
+      var breakdownEl = document.getElementById(`topic-breakdown-list`);
+      var tableBody = document.getElementById(`summary-table-body`);
+
+      if (resPanel) resPanel.classList.add(`is-visible`);
+      if (studentBadge) {
+        studentBadge.textContent = examState.studentName.trim() + ` — کلاس ` + examState.studentClass;
+      }
+      if (scoreNum) {
+        scoreNum.textContent = toPersianDigits(grading.totalEarned) + ` / ۲۰`;
+      }
+
+      var verdict = ``;
+      var advice = ``;
+      var boxClass = `score-box`;
+      if (grading.totalEarned >= 17.5) {
+        verdict = `عالی! تسلط کامل بر مباحث`;
+        advice = `آمادگی بسیار بالایی برای ادامه جلسات پایتون (لیست‌ها و توابع) و آزمون پایانی دارید.`;
+      } else if (grading.totalEarned >= 14) {
+        verdict = `خوب و قابل قبول`;
+        advice = `مباحث اصلی را به خوبی یاد گرفته‌اید؛ کافی است بخش‌هایی که نمره کمتری گرفته‌اید را با توضیحات پایین صفحه مرور کنید.`;
+        boxClass = `score-box score-box--warning`;
+      } else if (grading.totalEarned >= 10) {
+        verdict = `نیازمند مرور و تمرین بیشتر`;
+        advice = `پیشنهاد می‌شود قوانین سه‌گانه شرط‌ها، تفاوت int و str و مفاهیم دیتاست و سوگیری را دوباره تمرین کنید.`;
+        boxClass = `score-box score-box--warning`;
+      } else {
+        verdict = `نیاز به مرور جدی جلسات ۱ تا ۶`;
+        advice = `نگران نباشید! پاسخنامه تشریحی زیر را سوال به سوال بخوانید و یک بار دیگر آزمون را تکرار کنید.`;
+        boxClass = `score-box score-box--error`;
+      }
+
+      if (scoreBox) scoreBox.className = boxClass;
+      if (verdictEl) verdictEl.textContent = verdict;
+      if (adviceEl) adviceEl.textContent = advice;
+
+      if (breakdownEl && tableBody) {
+        breakdownEl.innerHTML = ``;
+        tableBody.innerHTML = ``;
+        for (var t = 0; t < grading.topicResults.length; t++) {
+          var tr = grading.topicResults[t];
+          var fillClass = tr.pct >= 75 ? `topic-bar-fill--good` : tr.pct >= 50 ? `topic-bar-fill--mid` : `topic-bar-fill--low`;
+
+          var rowDiv = document.createElement(`div`);
+          rowDiv.className = `topic-row`;
+          rowDiv.innerHTML =
+            `<span class="topic-name">` + tr.name + `</span>` +
+            `<div class="topic-bar"><div class="topic-bar-fill ` + fillClass + `" style="width:` + tr.pct + `%"></div></div>` +
+            `<span class="topic-score">` + toPersianDigits(tr.earned) + ` از ` + toPersianDigits(tr.max) + `</span>`;
+          breakdownEl.appendChild(rowDiv);
+
+          var statusLabel = tr.pct >= 75 ? `تسلط مطلوب` : tr.pct >= 50 ? `نیاز به مرور جزئی` : `نیاز به تمرین بیشتر`;
+          var trEl = document.createElement(`tr`);
+          trEl.innerHTML =
+            `<td>` + tr.name + `</td>` +
+            `<td><strong>` + toPersianDigits(tr.earned) + ` از ` + toPersianDigits(tr.max) + `</strong> (` + toPersianDigits(tr.pct) + `٪)</td>` +
+            `<td>` + statusLabel + `</td>`;
+          tableBody.appendChild(trEl);
+        }
+      }
+
+      // Render per-question feedback boxes and option highlights
+      for (var q = 1; q <= 16; q++) {
+        var det = grading.details[q];
+        var meta = QUESTION_META[q];
+        var fbEl = document.getElementById(`fb-q` + q);
+
+        // Highlight radio cards if applicable
+        if (det.correctChoice) {
+          var optsContainer = document.getElementById(`opts-q` + q);
+          if (optsContainer) {
+            var inputs = optsContainer.querySelectorAll(`input[type="radio"]`);
+            for (var r = 0; r < inputs.length; r++) {
+              var inp = inputs[r];
+              var card = inp.parentElement;
+              if (!card) continue;
+              card.classList.remove(`is-selected`);
+              if (inp.value === det.correctChoice) {
+                card.classList.add(`is-correct-choice`);
+              } else if (inp.checked && inp.value !== det.correctChoice) {
+                card.classList.add(`is-wrong-choice`);
+              }
+            }
+          }
+        }
+
+        if (fbEl) {
+          var stateClass = det.earned >= det.max ? `is-correct` : det.earned > 0 ? `is-partial` : `is-wrong`;
+          var statusWord = det.earned >= det.max ? `پاسخ صحیح` : det.earned > 0 ? `پاسخ نیمه‌کامل` : `پاسخ نادرست / بی‌پاسخ`;
+          fbEl.className = `q-feedback is-visible ` + stateClass;
+          fbEl.innerHTML =
+            `<div class="q-feedback-head">` +
+              `<span>` + statusWord + `</span>` +
+              `<span>نمره کسب‌شده: ` + toPersianDigits(det.earned) + ` از ` + toPersianDigits(det.max) + `</span>` +
+            `</div>` +
+            `<p><strong>توضیح و نکته امتحانی:</strong> ` + meta.explanation + `</p>`;
+        }
+      }
+
+      updateProgressUI();
+    }
+
+    function downloadTextReport() {
+      var g = examState.lastGrading;
+      if (!g) return;
+      var lines = [
+        `کارنامه آزمون میان‌دوره کارگاه برنامه‌نویسی پایتون و هوش مصنوعی`,
+        `دبیرستان هدایت — پایه هشتم`,
+        `==================================================`,
+        `نام دانش‌آموز: ` + examState.studentName.trim(),
+        `کلاس: ` + examState.studentClass,
+        `زمان صرف‌شده: ` + formatTime(examState.elapsedSeconds),
+        `نمره نهایی: ` + g.totalEarned + ` از 20`,
+        ``,
+        `نتایج بر اساس سرفصل:`
+      ];
+      for (var i = 0; i < g.topicResults.length; i++) {
+        var tr = g.topicResults[i];
+        lines.push(`- ` + tr.name + `: ` + tr.earned + ` از ` + tr.max + ` (` + tr.pct + `%)`);
+      }
+      lines.push(``);
+      lines.push(`پاسخ پرامپت عملی (سوال ۱۶):`);
+      lines.push(`نقش: ` + (examState.answers[16].role || `-`));
+      lines.push(`زمینه: ` + (examState.answers[16].context || `-`));
+      lines.push(`وظیفه: ` + (examState.answers[16].task || `-`));
+      lines.push(`قالب: ` + (examState.answers[16].format || `-`));
+
+      var content = lines.join(`\n`);
+      var filename = `karname-python-ai.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+
+      // Offline standalone browser fallback
+      var blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function printExamReport() {
+      window.print();
+    }
+
+    function resetExam(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.dataset.origText = btn.textContent;
+        btn.textContent = `برای تأیید شروع مجدد دوباره کلیک کنید`;
+        btn.classList.add(`button--danger`);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = btn.dataset.origText || `شروع مجدد آزمون`;
+            btn.classList.remove(`button--danger`);
+          }
+        }, 5000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = btn.dataset.origText || `پاک کردن پاسخ‌ها و شروع مجدد`;
+        btn.classList.remove(`button--danger`);
+      }
+
+      examState.answers = {
+        1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``, 7: ``, 8: ``,
+        9: { a: ``, b: `` },
+        10: ``, 11: ``, 12: ``, 13: ``, 14: ``,
+        15: [``, ``, ``, ``],
+        16: { role: ``, context: ``, task: ``, format: `` }
+      };
+      examState.submitted = false;
+      examState.elapsedSeconds = 0;
+      examState.lastGrading = null;
+
+      // Re-enable and clear all inputs
+      var allInputs = document.querySelectorAll(`#exam-main input, #exam-main select`);
+      for (var i = 0; i < allInputs.length; i++) {
+        var el = allInputs[i];
+        el.disabled = false;
+        if (el.id === `student-name` || el.id === `student-class`) continue;
+        if (el.type === `radio` || el.type === `checkbox`) {
+          el.checked = false;
+        } else {
+          el.value = ``;
+        }
+      }
+
+      var cards = document.querySelectorAll(`.option-card`);
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].classList.remove(`is-selected`, `is-correct-choice`, `is-wrong-choice`);
+      }
+
+      var fbs = document.querySelectorAll(`.q-feedback`);
+      for (var f = 0; f < fbs.length; f++) {
+        fbs[f].className = `q-feedback`;
+        fbs[f].innerHTML = ``;
+      }
+
+      var resPanel = document.getElementById(`results-panel`);
+      if (resPanel) resPanel.classList.remove(`is-visible`);
+
+      var submitBtn = document.getElementById(`btn-submit-exam`);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = `ثبت نهایی و تصحیح آزمون`;
+      }
+
+      var headerTag = document.getElementById(`header-status-tag`);
+      if (headerTag) {
+        headerTag.textContent = `در حال پاسخ‌گویی`;
+        headerTag.className = `status-tag`;
+      }
+
+      cancelSubmitWarning();
+      updatePromptPreview();
+      updateProgressUI();
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function restoreUIFromState() {
+      var nameEl = document.getElementById(`student-name`);
+      var classEl = document.getElementById(`student-class`);
+      if (nameEl && examState.studentName) nameEl.value = examState.studentName;
+      if (classEl && examState.studentClass) classEl.value = examState.studentClass;
+
+      var a = examState.answers;
+      // Radios
+      var radioIds = [1, 3, 4, 7, 8, 10, 11, 12, 14];
+      for (var r = 0; r < radioIds.length; r++) {
+        var qId = radioIds[r];
+        if (a[qId]) {
+          var sel = document.querySelector(`input[name="q` + qId + `"][value="` + a[qId] + `"]`);
+          if (sel) {
+            sel.checked = true;
+            if (sel.parentElement) sel.parentElement.classList.add(`is-selected`);
+          }
+        }
+      }
+
+      // Single text inputs
+      var textIds = [2, 5, 6, 13];
+      for (var t = 0; t < textIds.length; t++) {
+        var tId = textIds[t];
+        var inp = document.getElementById(`input-q` + tId);
+        if (inp && a[tId]) inp.value = a[tId];
+      }
+
+      // Q9 dual
+      var q9a = document.getElementById(`input-q9a`);
+      var q9b = document.getElementById(`input-q9b`);
+      if (q9a && a[9] && a[9].a) q9a.value = a[9].a;
+      if (q9b && a[9] && a[9].b) q9b.value = a[9].b;
+
+      // Q15 match
+      if (Array.isArray(a[15])) {
+        for (var m = 0; m < 4; m++) {
+          var mEl = document.getElementById(`match-15-` + (m + 1));
+          if (mEl && a[15][m]) mEl.value = a[15][m];
+        }
+      }
+
+      // Q16 prompt builder
+      if (a[16]) {
+        var rEl = document.getElementById(`p16-role`);
+        var cEl = document.getElementById(`p16-context`);
+        var tEl = document.getElementById(`p16-task`);
+        var fEl = document.getElementById(`p16-format`);
+        if (rEl && a[16].role) rEl.value = a[16].role;
+        if (cEl && a[16].context) cEl.value = a[16].context;
+        if (tEl && a[16].task) tEl.value = a[16].task;
+        if (fEl && a[16].format) fEl.value = a[16].format;
+      }
+
+      updatePromptPreview();
+      if (examState.submitted) {
+        if (!examState.lastGrading) examState.lastGrading = gradeExam();
+        renderGradedResults();
+      } else {
+        updateProgressUI();
+      }
+    }
+
+    async function initExamApp() {
+      buildQuestionMap();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.answers) {
+            examState = saved;
+            restoreUIFromState();
+          }
+        }
+      } catch (e) {
+        // Standalone fallback
+      }
+
+      startTimer();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Standalone fallback
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initExamApp);
+    } else {
+      initExamApp();
+    }
+  </script>
+</body>
+</html>

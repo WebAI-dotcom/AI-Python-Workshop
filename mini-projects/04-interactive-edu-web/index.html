@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduWorld | دنیای یادگیری</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🌍 دنیای یادگیری</h1><p>یاد بگیر، تمرین کن و ستاره بگیر!</p></header>
+  <main>
+    <nav aria-label="انتخاب درس">
+      <button data-topic="math">➗ ریاضی</button>
+      <button data-topic="science">🔬 علوم</button>
+      <button data-topic="social">🗺️ مطالعات اجتماعی</button>
+    </nav>
+    <section class="card">
+      <h2 id="topic-title">ریاضی</h2>
+      <p id="question">حاصل ۷ × ۸ چند است؟</p>
+      <div id="answers"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <p>امتیاز: <strong id="score">۰</strong> ⭐</p>
+      <button id="next">پرسش بعدی</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
